@@ -23,7 +23,7 @@ What’s weird about it is like it’s anthropomorphizing the tool. And I think 
 
 They’re really just tools, and they allow us to do more and increase your domain knowledge faster if you know how to use them for learning, and really they’re like an amazing companion for that purpose.
 
-But when we get into the economic implications and societal implications, people really shit on them. And of course they should. Environmental issues, I’m totally down to push back.
+But when we get into the economic implications and societal implications, people really tear into them. And of course they should. Environmental issues, I’m totally down to push back.
 
 I’m a bit of a hypocrite. I use them all the time and I enjoy them, but I totally want more environmental control and a more sustainable model for artificial intelligence so that it can reach everyone and be good enough to do the automation of most human work that’s meaningless, which obviously should open the doorway to universal basic income.
 

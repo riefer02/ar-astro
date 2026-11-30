@@ -28,7 +28,7 @@ Starting a revolution seems hard. But when you break it down to fundamentals, we
 
 The technocratic society right now is not egalitarian in any way—it's only increasing the divide. Our government is lagging behind. Policies over the development of AI technology need to be geared toward the benefit of the greater population, not just those who already have access.
 
-This gets back to our special understanding of how the world now works, and the limited resources planet Earth has. People just trying to make a profit need to get the fuck out of the driver's seat. People are willing to harm one another for the value of a dollar. That's how desperate we've become.
+This gets back to our special understanding of how the world now works, and the limited resources planet Earth has. People just trying to make a profit need to get out of the driver's seat. People are willing to harm one another for the value of a dollar. That's how desperate we've become.
 
 What's happening in the United States is a symptom of something deeper—a human poison, the dying breath of an ego-driven old world order. Because if you look at the whole planet Earth, this is our home. Everybody deserves a meaningful life and the ability to explore this beautiful world.
 

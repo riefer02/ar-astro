@@ -47,7 +47,7 @@ There's a xenophobia layer here too. I'm not nationalistic. I don't think a mode
 
 The weights are open. I can download them, run them, leave. That matters more than any benchmark, because it means the price has a floor, and the floor isn't set by a boardroom.
 
-Also, their icon is a whale. And we're fucking over whales. And I care about that. Stewardship. The planet. This whole starship. If you've read anything else I've written, you know that's not a bit.
+Also, their icon is a whale. And we're screwing over whales. And I care about that. Stewardship. The planet. This whole starship. If you've read anything else I've written, you know that's not a bit.
 
 Here's the part that sounds like cope but isn't. DeepSeek being a mid-tier model is a feature for me. It puts the work back on me. I have to read what it says. I have to push back. I have to know my domain well enough to catch it when it's wrong. With the super-brainy frontier models, I get passive. I nod along. The loss of quality is real, and it's the point — it keeps me in the loop.
 

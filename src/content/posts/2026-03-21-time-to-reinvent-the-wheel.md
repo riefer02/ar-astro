@@ -27,7 +27,7 @@ Then the next chapter. Obviously I'm reading all the time, ish, but the memorabl
 
 ## Diego Steinbeck
 
-I wrote a draft, well, started a draft, probably 2015, maybe 2016, maybe ten years ago. Started it while my students were taking the Texas Assessment of Knowledge and Skills. Bullshit state test. They were silent and I just had a blank white piece of paper so I put it on my clipboard and made it look like I was watching the kids but really I was just brainstorming an opening scene for _Diego Steinbeck_. Didn't think it would come this far. Now it's 2026 and I have a working manuscript. Definitely sat on it for a long time, worked with a close friend on it. Moved at, I wouldn't even say turtle's pace. Something slower. Something in between. A cell? Well actually those move quite quickly. But whatever, it's slow. Geologic perhaps. I kid, I kid. But yeah it's fun.
+I wrote a draft, well, started a draft, probably 2015, maybe 2016, maybe ten years ago. Started it while my students were taking the Texas Assessment of Knowledge and Skills. Nonsense state test. They were silent and I just had a blank white piece of paper so I put it on my clipboard and made it look like I was watching the kids but really I was just brainstorming an opening scene for _Diego Steinbeck_. Didn't think it would come this far. Now it's 2026 and I have a working manuscript. Definitely sat on it for a long time, worked with a close friend on it. Moved at, I wouldn't even say turtle's pace. Something slower. Something in between. A cell? Well actually those move quite quickly. But whatever, it's slow. Geologic perhaps. I kid, I kid. But yeah it's fun.
 
 ## Cadence
 
