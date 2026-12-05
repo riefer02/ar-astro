@@ -26,7 +26,11 @@ const repository = "https://github.com/riefer02/railgate";
   }}
 >
   <article class="container mx-auto max-w-5xl px-4 py-12 md:py-16">
-    <a href="/#projects" class="text-sm font-medium text-primary">Back to selected work</a>
+    <nav aria-label="Breadcrumb" class="text-sm font-medium">
+      <a href="/work/" class="text-primary hover:underline">Work</a>
+      <span class="mx-1.5 text-muted-foreground" aria-hidden="true">/</span>
+      <span class="text-muted-foreground" aria-current="page">Railgate</span>
+    </nav>
     <header class="mt-6 border-b border-border pb-8">
       <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{headline}</h1>
       <p class="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
