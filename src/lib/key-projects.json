@@ -80,11 +80,11 @@
    ]
   },
   {
-   "name": "ABowlofRed.com",
+   "name": "A Bowl of Red",
    "subheader": "Non-Profit Charity",
    "url": "https://abowlofred.com",
    "year": "Since 2021",
-   "description": "Orchestrated the development of ABowlofRed.com, originally a Gatsby-based front-end that migrated to Astro for improved performance and developer experience. Utilized Strapi CMS on AWS EC2 with Node.js for content management, and integrated Stripe for secure ticket transactions that have peaked at roughly $140,000 in annual ticket sales.",
+   "description": "Orchestrated the development of abowlofred.com, originally a Gatsby-based front-end that migrated to Astro for improved performance and developer experience. Utilized Strapi CMS on AWS EC2 with Node.js for content management, and integrated Stripe for secure ticket transactions that have peaked at roughly $140,000 in annual ticket sales.",
    "technologies": [
     "Astro",
     "Strapi CMS",
