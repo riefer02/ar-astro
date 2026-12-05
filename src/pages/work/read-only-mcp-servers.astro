@@ -24,16 +24,15 @@ const structuredData = {
 ---
 
 <Layout metaTags={{ title: `${headline} | Andrew Riefenstahl`, description, url, type: "article" }} structuredData={structuredData}>
-  <article class="container mx-auto max-w-3xl px-4 py-12 md:py-16">
+  <article class="container mx-auto max-w-3xl px-4 py-8 md:py-10">
     <nav aria-label="Breadcrumb" class="text-sm font-medium">
       <a href="/work/" class="text-primary hover:underline">Work</a>
       <span class="mx-1.5 text-muted-foreground" aria-hidden="true">/</span>
       <span class="text-muted-foreground" aria-current="page">MCP servers</span>
     </nav>
-    <header class="mt-7 border-b border-border pb-8">
-      <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{headline}</h1>
-      <p class="mt-4 text-sm text-muted-foreground">Andrew Riefenstahl</p>
-      <p class="mt-5 text-lg leading-relaxed text-muted-foreground">
+    <header class="mt-4 border-b border-border pb-5">
+      <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{headline}</h1>
+      <p class="mt-3 leading-relaxed text-muted-foreground">
         An assistant investigating a support issue may need a few records and
         the logs around an error. The Model Context Protocol (MCP) gives it tools
         to retrieve that evidence. The server and database define which data it
@@ -41,7 +40,7 @@ const structuredData = {
       </p>
     </header>
 
-    <div class="prose mt-8 max-w-none dark:prose-invert">
+    <div class="prose mt-6 max-w-none dark:prose-invert">
       <h2>Enforce read-only access at the database</h2>
       <p>
         The PostgreSQL reader exposes schema inspection and query tools.

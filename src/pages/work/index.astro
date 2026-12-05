@@ -12,7 +12,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const groups = [
   {
     title: "Production platforms",
-    note: "Multi-tenant systems, client platforms, and sites in production.",
+    note: "Multi-tenant systems and client platforms",
     names: [
       "Fetch.ai / Flockx",
       "ISCPO.org",
@@ -24,7 +24,7 @@ const groups = [
   },
   {
     title: "AI and agent systems",
-    note: "Agent runtimes, MCP servers, and models that make decisions.",
+    note: "Agent runtimes, MCP servers, and models",
     names: [
       "Railgate",
       "MCP Server Suite",
@@ -35,7 +35,7 @@ const groups = [
   },
   {
     title: "Other builds",
-    note: "Smaller tools and community work, kept for completeness.",
+    note: "Smaller tools and community work",
     names: ["springtime", "Steel Calculator", "Pulse COOP"],
   },
 ];
@@ -74,72 +74,65 @@ const structuredData = {
   metaTags={{ title: `${headline} | Andrew Riefenstahl`, description, url }}
   structuredData={structuredData}
 >
-  <article class="container mx-auto max-w-5xl px-4 py-12 md:py-16">
-    <header class="border-b border-border pb-8">
-      <p class="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-        Work
-      </p>
-      <h1 class="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+  <article class="container mx-auto max-w-5xl px-4 py-8 md:py-10">
+    <header class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-border pb-4">
+      <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
         What I've built
       </h1>
-      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        Fourteen projects, grouped by what they are. Two of them have a full
-        write-up; the rest link to the live product or the source.
+      <p class="text-sm text-muted-foreground">
+        {counter} projects · 2 with full write-ups
       </p>
     </header>
 
-    <div class="mt-12 space-y-14">
+    <div class="mt-6 space-y-6">
       {
         sections.map((section) => (
           <section aria-labelledby={`group-${section.title.replace(/\s+/g, "-").toLowerCase()}`}>
-            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-border pb-3">
-              <div>
-                <h2
-                  id={`group-${section.title.replace(/\s+/g, "-").toLowerCase()}`}
-                  class="text-xl font-semibold tracking-tight"
-                >
-                  {section.title}
-                </h2>
-                <p class="mt-1 text-sm text-muted-foreground">{section.note}</p>
-              </div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-border pb-2">
+              <h2
+                id={`group-${section.title.replace(/\s+/g, "-").toLowerCase()}`}
+                class="font-mono text-xs uppercase tracking-widest text-muted-foreground"
+              >
+                {section.title}
+                <span class="ml-2 hidden font-sans text-xs normal-case tracking-normal text-muted-foreground/80 sm:inline">
+                  {section.note}
+                </span>
+              </h2>
               <span class="font-mono text-xs tabular-nums text-muted-foreground">
                 {pad(section.items.length)}
               </span>
             </div>
 
-            <ul class="divide-y divide-border">
+            <ul class="divide-y divide-border/70">
               {section.items.map((item) => (
                 <li>
                   <details class="group">
-                    <summary class="flex cursor-pointer list-none items-start gap-4 py-5 transition-colors hover:bg-secondary/40 [&::-webkit-details-marker]:hidden">
-                      <span class="hidden w-7 shrink-0 pt-1 font-mono text-xs tabular-nums text-muted-foreground sm:block">
+                    <summary class="grid cursor-pointer list-none grid-cols-[1.5rem_minmax(0,auto)_minmax(0,1fr)_auto_1rem] items-center gap-x-3 py-2.5 transition-colors hover:bg-secondary/40 sm:gap-x-4 [&::-webkit-details-marker]:hidden">
+                      <span class="hidden font-mono text-xs tabular-nums text-muted-foreground sm:block">
                         {pad(item.index)}
                       </span>
 
-                      <span class="min-w-0 flex-1">
-                        <span class="flex flex-wrap items-center gap-2">
-                          <span class="text-base font-semibold text-foreground">
-                            {item.name}
+                      <span class="flex min-w-0 items-center gap-2">
+                        <span class="truncate text-sm font-semibold text-foreground">
+                          {item.name}
+                        </span>
+                        {item.internal && (
+                          <span class="shrink-0 rounded border border-primary/40 bg-primary/10 px-1 py-px font-mono text-[10px] uppercase tracking-wider text-primary">
+                            Write-up
                           </span>
-                          {item.internal && (
-                            <span class="rounded-md border border-primary/40 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-primary">
-                              Write-up
-                            </span>
-                          )}
-                        </span>
-                        <span class="mt-0.5 block text-sm text-muted-foreground">
-                          {item.subheader}
-                        </span>
+                        )}
                       </span>
 
-                      {item.year && (
-                        <span class="hidden w-24 shrink-0 pt-1 text-right font-mono text-xs tabular-nums text-muted-foreground md:block">
-                          {item.year}
-                        </span>
-                      )}
+                      <span class="hidden truncate text-sm text-muted-foreground md:block">
+                        {item.subheader}
+                      </span>
+
+                      <span class="hidden font-mono text-xs tabular-nums text-muted-foreground md:block">
+                        {item.year}
+                      </span>
 
                       <svg
-                        class="mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
+                        class="h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -154,39 +147,39 @@ const structuredData = {
                       </svg>
                     </summary>
 
-                    <div class="pb-6 sm:pl-11">
+                    <div class="pb-4 sm:pl-9">
                       <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
                         {item.description}
                       </p>
-                      <div class="mt-4 flex flex-wrap gap-1.5">
+                      <div class="mt-3 flex flex-wrap items-center gap-1.5">
                         {item.technologies.map((tech: string) => (
-                          <span class="inline-flex items-center rounded-md border border-border bg-card px-2 py-0.5 text-xs text-muted-foreground">
+                          <span class="inline-flex items-center rounded border border-border bg-card px-1.5 py-px text-xs text-muted-foreground">
                             {tech}
                           </span>
                         ))}
-                      </div>
-                      <a
-                        href={item.url}
-                        target={item.internal ? undefined : "_blank"}
-                        rel={item.internal ? undefined : "noopener noreferrer"}
-                        class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary transition-colors hover:text-foreground"
-                      >
-                        {item.internal ? "Read the write-up" : "Visit project"}
-                        <svg
-                          class="h-3.5 w-3.5"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          aria-hidden="true"
+                        <a
+                          href={item.url}
+                          target={item.internal ? undefined : "_blank"}
+                          rel={item.internal ? undefined : "noopener noreferrer"}
+                          class="ml-auto inline-flex items-center gap-1 text-sm font-medium text-primary transition-colors hover:text-foreground"
                         >
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d={item.internal ? "M5 12h14M13 6l6 6-6 6" : "M7 17L17 7M17 7H8M17 7v9"}
-                          />
-                        </svg>
-                      </a>
+                          {item.internal ? "Read the write-up" : "Visit project"}
+                          <svg
+                            class="h-3.5 w-3.5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            aria-hidden="true"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d={item.internal ? "M5 12h14M13 6l6 6-6 6" : "M7 17L17 7M17 7H8M17 7v9"}
+                            />
+                          </svg>
+                        </a>
+                      </div>
                     </div>
                   </details>
                 </li>
@@ -197,10 +190,9 @@ const structuredData = {
       }
     </div>
 
-    <p class="mt-14 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
-      Looking for the short version? The
-      <a class="font-medium text-primary hover:underline" href="/#projects">selected work on the home page</a>
-      covers the six most relevant. For consulting and client engagements, see
+    <p class="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">
+      Short version on the <a class="font-medium text-primary hover:underline" href="/#projects">home page</a>.
+      Client work and engagements at
       <a class="font-medium text-primary hover:underline" href="https://riefproductions.com/work/">Rief Productions</a>.
     </p>
   </article>

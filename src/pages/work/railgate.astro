@@ -25,41 +25,35 @@ const repository = "https://github.com/riefer02/railgate";
     citation: source,
   }}
 >
-  <article class="container mx-auto max-w-5xl px-4 py-12 md:py-16">
+  <article class="container mx-auto max-w-5xl px-4 py-8 md:py-10">
     <nav aria-label="Breadcrumb" class="text-sm font-medium">
       <a href="/work/" class="text-primary hover:underline">Work</a>
       <span class="mx-1.5 text-muted-foreground" aria-hidden="true">/</span>
       <span class="text-muted-foreground" aria-current="page">Railgate</span>
     </nav>
-    <header class="mt-6 border-b border-border pb-8">
-      <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{headline}</h1>
-      <p class="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-        One worker goes down in the middle of a job. A second worker takes over
-        from the checkpoint and finishes it. Step through the job journal,
-        approval events, and requests recorded by the test API.
-      </p>
-      <p class="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-        Railgate is a governed HTTP and MCP gateway with a durable agent runtime.
-        The gateway handles scoped tool access and audit; the runtime owns
-        checkpointed jobs, retries, and approvals. It is open source at
+    <header class="mt-4 border-b border-border pb-5">
+      <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{headline}</h1>
+      <p class="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
+        One worker goes down mid-job; a second takes over from the checkpoint and
+        finishes it. Railgate is a governed HTTP and MCP gateway with a durable
+        agent runtime, open source at
         <a class="font-medium text-primary hover:underline" href={repository}>github.com/riefer02/railgate</a>.
       </p>
-      <div class="mt-6 flex flex-wrap items-center gap-3">
+      <div class="mt-4 flex flex-wrap items-center gap-3">
         <a class="btn-grounded-primary" href="#worker-recovery">Replay the crash</a>
         <a class="btn-grounded-outline" href={railgatePostPath}>Read the case study</a>
       </div>
     </header>
 
-    <nav class="mt-7 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium text-primary" aria-label="Replay scenarios">
+    <nav class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-primary" aria-label="Replay scenarios">
       {recording.scenarios.map(({ id, title }) => <a class="hover:underline" href={`#${id}`}>{title}</a>)}
     </nav>
-    <p class="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      These are events from a local run against synthetic records. The replays run
-      in your browser. Playback adjusts pauses for readability. Timestamps show
-      the recorded elapsed time from the start of each scenario.
+    <p class="mt-2 max-w-3xl text-xs leading-relaxed text-muted-foreground">
+      Recorded from a local test stack against synthetic records. Timestamps are
+      elapsed time from the start of each scenario; playback pauses for readability.
     </p>
 
-    <div class="mt-10 space-y-12">
+    <div class="mt-8 space-y-10">
       {recording.scenarios.map((scenario) => <RailgateReplay {scenario} />)}
     </div>
 
