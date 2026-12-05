@@ -10,6 +10,7 @@ const description =
   "Replay real events from Railgate's local test stack. See a surviving Rust worker resume a checkpointed job, a retry recover from HTTP 503, and an approval hold a connector call.";
 const url = new URL(railgateWorkPath, siteUrl).href;
 const source = `https://github.com/riefer02/railgate/tree/${recording.commit}`;
+const repository = "https://github.com/riefer02/railgate";
 ---
 
 <Layout
@@ -33,6 +34,12 @@ const source = `https://github.com/riefer02/railgate/tree/${recording.commit}`;
         from the checkpoint and finishes it. Step through the job journal,
         approval events, and requests recorded by the test API.
       </p>
+      <p class="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
+        Railgate is a governed HTTP and MCP gateway with a durable agent runtime.
+        The gateway handles scoped tool access and audit; the runtime owns
+        checkpointed jobs, retries, and approvals. It is open source at
+        <a class="font-medium text-primary hover:underline" href={repository}>github.com/riefer02/railgate</a>.
+      </p>
       <div class="mt-6 flex flex-wrap items-center gap-3">
         <a class="btn-grounded-primary" href="#worker-recovery">Replay the crash</a>
         <a class="btn-grounded-outline" href={railgatePostPath}>Read the case study</a>
@@ -55,10 +62,10 @@ const source = `https://github.com/riefer02/railgate/tree/${recording.commit}`;
     <footer class="mt-12 border-t border-border pt-7">
       <h2 class="text-xl font-semibold">Source and test setup</h2>
       <p class="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
-        The recording uses Railgate's gateway, two runtime replicas, Postgres,
-        and the repository's fault-injecting test upstream. The case study
-        explains which behavior this setup can demonstrate and what a business
-        deployment would still need.
+        This is a local test stack, not a production deployment: a short job
+        lease, two runtime replicas, and the repository's fault-injecting test
+        upstream. The case study covers what the run shows and what I would test
+        before relying on it in production.
       </p>
       <div class="mt-4 flex flex-wrap gap-x-5 gap-y-3 font-medium text-primary">
         <a class="hover:underline" href={`${railgatePostPath}#how-i-know-what-actually-ran`}>How Railgate audits and traces work</a>

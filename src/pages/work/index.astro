@@ -1,0 +1,89 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { mcpCaseStudyPath, personId, railgatePostPath, railgateWorkPath, siteUrl } from "../../lib/site";
+
+const headline = "Work samples";
+const description =
+  "Deep dives into two systems Andrew Riefenstahl built: a fault-tolerant Rust agent runtime with an interactive recovery replay, and read-only MCP servers for databases and logs.";
+const url = new URL("/work/", siteUrl).href;
+
+const samples = [
+  {
+    href: railgateWorkPath,
+    kicker: "Rust · agent runtime",
+    title: "Railgate fault recovery replay",
+    body: "Step through recorded events from a killed worker, a retried request, and an approval-gated call. Each step shows the runtime journal and upstream evidence behind it.",
+    detail: "Shows recovery from a lost worker, idempotent retries, and approvals bound to a specific action.",
+  },
+  {
+    href: mcpCaseStudyPath,
+    kicker: "Python · MCP",
+    title: "Designing read-only MCP servers",
+    body: "How database permissions, read-only transactions, and query budgets bound what an AI assistant can reach when it reads production data.",
+    detail: "Shows the access boundaries behind three open-source MCP servers for PostgreSQL, MySQL, and Mezmo logs.",
+  },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: headline,
+  description,
+  url,
+  author: { "@id": personId },
+  hasPart: samples.map((sample) => ({
+    "@type": "WebPage",
+    name: sample.title,
+    url: new URL(sample.href, siteUrl).href,
+  })),
+};
+---
+
+<Layout
+  metaTags={{ title: `${headline} | Andrew Riefenstahl`, description, url }}
+  structuredData={structuredData}
+>
+  <article class="container mx-auto max-w-3xl px-4 py-12 md:py-16">
+    <header class="border-b border-border pb-8">
+      <p class="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+        Work samples
+      </p>
+      <h1 class="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+        Two systems, opened up
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        A couple of deep dives rather than a full portfolio. Each one walks
+        through how the system behaves when something goes wrong, and links to
+        the code that backs it.
+      </p>
+    </header>
+
+    <div class="mt-10 space-y-6">
+      {
+        samples.map((sample) => (
+          <section class="grounded-panel rounded-lg p-6 sm:p-7">
+            <p class="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+              {sample.kicker}
+            </p>
+            <h2 class="mt-3 text-2xl font-semibold tracking-tight">
+              <a class="hover:text-primary" href={sample.href}>{sample.title}</a>
+            </h2>
+            <p class="mt-3 leading-relaxed text-muted-foreground">{sample.body}</p>
+            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{sample.detail}</p>
+            <a class="mt-5 inline-flex text-sm font-medium text-primary hover:underline" href={sample.href}>
+              Open the walkthrough
+            </a>
+          </section>
+        ))
+      }
+    </div>
+
+    <p class="mt-10 text-sm leading-relaxed text-muted-foreground">
+      For the full list of shipped work, see
+      <a class="font-medium text-primary hover:underline" href="/#projects">selected work</a>.
+      The
+      <a class="font-medium text-primary hover:underline" href={railgatePostPath}>Railgate case study</a>
+      explains the run behind the replay.
+    </p>
+  </article>
+</Layout>

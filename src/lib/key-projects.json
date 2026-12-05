@@ -4,7 +4,7 @@
    "name": "Fetch.ai / Flockx",
    "subheader": "AI Agent Workflow Platform",
    "url": "https://riefproductions.com/work/#flockx",
-   "year": "2022–2026",
+   "year": "2022\u20132026",
    "description": "As Senior Software Engineer at Fetch.ai / Flockx, I built a multi-tenant FastAPI backend for two client teams, generated TypeScript SDKs for web and mobile, and shipped LangGraph agents with retrieval, persistent memory, and WebSocket streaming.",
    "technologies": [
     "LangGraph",
@@ -18,6 +18,37 @@
     "Cloudinary",
     "Auth0",
     "SRE"
+   ]
+  },
+  {
+   "name": "Railgate",
+   "subheader": "Rust HTTP/MCP Gateway & Durable Agent Runtime",
+   "url": "/work/railgate/",
+   "year": "2026",
+   "description": "An open-source Rust reference implementation with two independently deployable services. The gateway handles HTTP and MCP traffic with scoped access, limits, and audit records. The runtime handles checkpointed jobs, retries, and approvals tied to individual actions.",
+   "technologies": [
+    "Rust",
+    "axum",
+    "sqlx",
+    "PostgreSQL",
+    "OpenTelemetry",
+    "Prometheus",
+    "Docker"
+   ]
+  },
+  {
+   "name": "MCP Server Suite",
+   "subheader": "Open-Source AI Tooling",
+   "url": "/work/read-only-mcp-servers/",
+   "year": "Since 2025",
+   "description": "Open-source Model Context Protocol servers for read-only PostgreSQL and MySQL access and for Mezmo log retrieval. The servers bound the amount of work a tool call can do through workload-specific limits.",
+   "technologies": [
+    "MCP",
+    "Python",
+    "TypeScript",
+    "PostgreSQL",
+    "MySQL",
+    "Docker"
    ]
   },
   {
@@ -49,6 +80,37 @@
    ]
   },
   {
+   "name": "ABowlofRed.com",
+   "subheader": "Non-Profit Charity",
+   "url": "https://abowlofred.com",
+   "year": "Since 2021",
+   "description": "Orchestrated the development of ABowlofRed.com, originally a Gatsby-based front-end that migrated to Astro for improved performance and developer experience. Utilized Strapi CMS on AWS EC2 with Node.js for content management, and integrated Stripe for secure ticket transactions that have peaked at roughly $140,000 in annual ticket sales.",
+   "technologies": [
+    "Astro",
+    "Strapi CMS",
+    "AWS EC2",
+    "Node.js",
+    "Stripe",
+    "SEO"
+   ]
+  },
+  {
+   "name": "springtime",
+   "subheader": "BigQuery Replenishment Dashboard on GCP",
+   "url": "https://github.com/riefer02/springtime",
+   "year": "2026",
+   "description": "A store-replenishment service and dashboard on Google Cloud: Java 21 and Spring Boot 4 over BigQuery for the analytical plane, Postgres for the control plane, Flyway migrations, and typed gateway ports instead of an ORM. A planner sees which SKUs are below cover, the service ranks what to reorder using demand, lead time and safety stock, and approved recommendations become purchase orders. Deployed on GCP, multi-stage Docker build, Swagger API.",
+   "technologies": [
+    "Java",
+    "Spring Boot",
+    "BigQuery",
+    "GCP",
+    "PostgreSQL",
+    "Flyway",
+    "Docker"
+   ]
+  },
+  {
    "name": "ISCPO.org",
    "subheader": "Membership Platform & Editorial System",
    "url": "https://iscpo.org",
@@ -63,64 +125,6 @@
     "Alpine.js",
     "Memberful",
     "GitHub Actions"
-   ]
-  },
-  {
-   "name": "ABowlofRed.com",
-   "subheader": "Non-Profit Charity",
-   "url": "https://abowlofred.com",
-   "year": "Since 2021",
-   "description": "Orchestrated the development of ABowlofRed.com, originally a Gatsby-based front-end that migrated to Astro for improved performance and developer experience. Utilized Strapi CMS on AWS EC2 with Node.js for content management, and integrated Stripe for secure ticket transactions that have surpassed $130,000 in annual ticket sales.",
-   "technologies": [
-    "Astro",
-    "Strapi CMS",
-    "AWS EC2",
-    "Node.js",
-    "Stripe",
-    "SEO"
-   ]
-  },
-  {
-   "name": "The Concert on Lake Grapevine",
-   "subheader": "Non-Profit Community Event",
-   "url": "https://theconcertonlakegrapevine.com",
-   "year": "2026",
-   "description": "Co-developed and produced the site for a family-friendly charity concert benefiting Grapevine charities, presented by Tolbert's Restaurant & Chili Parlor and The Charity Grapevine. Covers lineup, FAQ, sponsors, and Stripe-powered ticketing for a full day of live music on the lake.",
-   "technologies": [
-    "Stripe",
-    "Ticketing",
-    "Community",
-    "Non-Profit",
-    "Event Production"
-   ]
-  },
-  {
-   "name": "Pulse COOP",
-   "subheader": "Worker-Owned Tech Cooperative",
-   "url": "https://pulse.coop",
-   "year": "2025",
-   "description": "Co-founded a worker-owned technology cooperative dedicated to empowering local businesses and grassroots movements. As a founding member, I helped establish democratic workplace practices based on the seven cooperative principles while delivering tech solutions that strengthen community economic foundations.",
-   "technologies": [
-    "Cooperative Management",
-    "Web Development",
-    "Community Tools",
-    "Democratic Workplace",
-    "Local Business Support"
-   ]
-  },
-  {
-   "name": "MCP Server Suite",
-   "subheader": "Open-Source AI Tooling",
-   "url": "/work/read-only-mcp-servers/",
-   "year": "Since 2025",
-   "description": "Open-source Model Context Protocol servers for read-only PostgreSQL and MySQL access and for Mezmo log retrieval. The servers bound the amount of work a tool call can do through workload-specific limits.",
-   "technologies": [
-    "MCP",
-    "Python",
-    "TypeScript",
-    "PostgreSQL",
-    "MySQL",
-    "Docker"
    ]
   },
   {
@@ -169,6 +173,34 @@
    ]
   },
   {
+   "name": "The Concert on Lake Grapevine",
+   "subheader": "Non-Profit Community Event",
+   "url": "https://theconcertonlakegrapevine.com",
+   "year": "2026",
+   "description": "Co-developed and produced the site for a family-friendly charity concert benefiting Grapevine charities, presented by Tolbert's Restaurant & Chili Parlor and The Charity Grapevine. Covers lineup, FAQ, sponsors, and Stripe-powered ticketing for a full day of live music on the lake.",
+   "technologies": [
+    "Stripe",
+    "Ticketing",
+    "Community",
+    "Non-Profit",
+    "Event Production"
+   ]
+  },
+  {
+   "name": "Pulse COOP",
+   "subheader": "Worker-Owned Tech Cooperative",
+   "url": "https://pulse.coop",
+   "year": "2025",
+   "description": "Co-founded a worker-owned technology cooperative dedicated to empowering local businesses and grassroots movements. As a founding member, I helped establish democratic workplace practices based on the seven cooperative principles while delivering tech solutions that strengthen community economic foundations.",
+   "technologies": [
+    "Cooperative Management",
+    "Web Development",
+    "Community Tools",
+    "Democratic Workplace",
+    "Local Business Support"
+   ]
+  },
+  {
    "name": "Steel Calculator",
    "subheader": "Microservice Web Application",
    "url": "https://steelcalculator.xyz",
@@ -179,38 +211,6 @@
     "JavaScript",
     "CSS",
     "HTML"
-   ]
-  },
-  {
-   "name": "Railgate",
-   "subheader": "Rust HTTP/MCP Gateway & Durable Agent Runtime",
-   "url": "/work/railgate/",
-   "year": "2026",
-   "description": "An open-source Rust reference implementation with two independently deployable services. The gateway handles HTTP and MCP traffic with scoped access, limits, and audit records. The runtime handles checkpointed jobs, retries, and approvals tied to individual actions.",
-   "technologies": [
-    "Rust",
-    "axum",
-    "sqlx",
-    "PostgreSQL",
-    "OpenTelemetry",
-    "Prometheus",
-    "Docker"
-   ]
-  },
-  {
-   "name": "springtime",
-   "subheader": "BigQuery Replenishment Dashboard on GCP",
-   "url": "https://github.com/riefer02/springtime",
-   "year": "2026",
-   "description": "A store-replenishment service and dashboard on Google Cloud: Java 21 and Spring Boot 4 over BigQuery for the analytical plane, Postgres for the control plane, Flyway migrations, and typed gateway ports instead of an ORM. A planner sees which SKUs are below cover, the service ranks what to reorder using demand, lead time and safety stock, and approved recommendations become purchase orders. Deployed on GCP, multi-stage Docker build, Swagger API.",
-   "technologies": [
-    "Java",
-    "Spring Boot",
-    "BigQuery",
-    "GCP",
-    "PostgreSQL",
-    "Flyway",
-    "Docker"
    ]
   }
  ]

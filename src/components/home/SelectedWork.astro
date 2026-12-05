@@ -14,7 +14,7 @@ interface Props {
 
 const { projects } = Astro.props;
 const pad = (n: number) => String(n).padStart(2, "0");
-const VISIBLE = 8;
+const VISIBLE = 6;
 const visible = projects.slice(0, VISIBLE);
 const extra = projects.slice(VISIBLE);
 ---

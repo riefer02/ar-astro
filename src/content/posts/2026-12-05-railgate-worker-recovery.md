@@ -26,10 +26,10 @@ I ran two workers locally against a test API with three pages of sample data. [S
 
 1. **Save progress.** The first worker reads page one and saves the cursor for page two in Postgres.
 2. **Kill the worker.** I kill its container while the page-two request is in flight.
-3. **Requeue the job.** The dead worker's lease expires, so Railgate puts the same job back in the queue.
+3. **Requeue the job.** The dead worker's lease runs out, so Railgate puts the same job back in the queue.
 4. **Pick up at page two.** A second worker claims the job and finishes the report. The first one stays down.
 
-The second worker took over **5.6 seconds after the kill**. Railgate had all six records **12.4 seconds after accepting the job**.
+The second worker took over **5.6 seconds after the kill**. Almost all of that is the dead worker's lease running out, which is a configured recovery window rather than time spent recovering; the handoff itself is a claim and a read from the checkpoint. Railgate had all six records **12.4 seconds after accepting the job**.
 
 > **Four requests for three pages.** The second worker had to ask for page two again. It sent the same idempotency key. If that call were charging a card, I'd test what the payment API actually does when it sees the key twice.
 
