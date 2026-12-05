@@ -1,7 +1,7 @@
 ---
 title: "What Happens When a Background Worker Dies Mid-Job?"
 pubDate: 2026-12-05
-description: "I killed a worker during a report job. A second Railgate worker resumed from a Postgres checkpoint. The audit trail shows what actually ran."
+description: "Building custom MCP servers got me thinking about what happens when an agent job goes sideways. I built Railgate, killed a worker mid-job, and traced how the job recovered."
 author: "Andrew Riefenstahl"
 image:
   url: "@/assets/images/railgate-recovery-replay.png"
@@ -16,52 +16,37 @@ tags:
   - "PostgreSQL"
 ---
 
-Three pages of records, two workers. The checkpoint for page one was in Postgres and the request for page two was already in flight. If the worker disappeared right there, how much of the job would [Railgate](https://github.com/riefer02/railgate) have to do again?
+I've been building [custom MCP servers](/work/read-only-mcp-servers/) lately so agents can do things like read a database or pull up an error in the logs. Talking to a couple of teams got me thinking about what happens after the tool call. Say an agent starts pulling a report and the worker dies halfway through. Do you really have to start over?
 
-So I killed the worker. I left the container down until the other one finished.
+That's how I got to [Railgate](https://github.com/riefer02/railgate). It's a gateway and runtime for agent jobs. I wanted to see if the job could outlive the worker. So I killed the worker.
 
-This was a local run with the gateway, two runtime replicas, Postgres, and a test API serving synthetic records. You can [step through the captured events](/work/railgate/#worker-recovery) and open the evidence behind each step.
+## Where the second worker picked up
 
-## What the surviving worker knew
+I ran two workers locally against a test API with three pages of sample data. [Step through the replay](/work/railgate/#worker-recovery).
 
-Right after the crash, Postgres still said the job was running. That makes sense when you look at what the worker had done. It had claimed the job, retrieved two records, and stored the next cursor. The lease told the runtime how long that claim was good for. Once it expired, a sweep moved the job back to the queue. The second worker claimed the same job under a new lease and picked up from the stored cursor.
+1. **Save progress.** The first worker reads page one and saves the cursor for page two in Postgres.
+2. **Kill the worker.** I kill its container while the page-two request is in flight.
+3. **Requeue the job.** The dead worker's lease expires, so Railgate puts the same job back in the queue.
+4. **Pick up at page two.** A second worker claims the job and finishes the report. The first one stays down.
 
-Four requests for three pages. That's the part worth looking at. The first request had no cursor, the next two used cursor `1`, and the last used cursor `2`. The checkpoint already counted page one. The new worker requested page two again with the same idempotency key, then went on to page three. Six records, with the original container still down.
+The second worker took over **5.6 seconds after the kill**. Railgate had all six records **12.4 seconds after accepting the job**.
 
-In this run, the surviving worker claimed the job 5.6 seconds after I sent the kill signal, and the job finished 12.4 seconds after admission. The local configuration used a five-second lease and a two-second sweep interval. Those measurements describe this one run. A deployment would tune its lease, renewals, and sweep cadence against the latency and failure patterns it sees.
+> **Four requests for three pages.** The second worker had to ask for page two again. It sent the same idempotency key. If that call were charging a card, I'd test what the payment API actually does when it sees the key twice.
 
-There's a detail here that I like. Say the first worker was hung and comes back with lease `1` after the second worker has claimed lease `2`. Postgres rejects the old worker's attempt to save progress. That protects Railgate's records. If the connector is charging a card or provisioning an account, I still want to know what happens when the *other* system gets the same request twice. That's a test I'd run against the actual integration.
-
-## A lost worker and an unavailable upstream are different failures
-
-Then I wanted to see what happened when the worker was fine and the API it was talking to was having a bad day. I set the test API to return HTTP 503. The worker recorded the failure and put the job back in the queue with a retry time. I restored the test API, and the second attempt completed. You can see both moments in the [retry replay](/work/railgate/#upstream-retry).
-
-That distinction matters in production. Lease expiry recovers work from a worker that can no longer renew its claim. Backoff gives a dependency time to recover. Each retry still consumes part of the attempt budget. A permanent error or repeated transient errors can end the job, which gives operators a failure to investigate.
-
-## What happens when an action needs a decision
-
-For a separate, single-page [approval-gated read](/work/railgate/#approval-gate), the interesting number was zero. That's how many calls the test API had received while the approval was waiting. Once a separate test identity approved the action, the runtime used that decision and made one read.
+I also made the test API return a 503. Railgate scheduled a retry, and the job finished on its second attempt after I brought the API back. [See the retry](/work/railgate/#upstream-retry).
 
 ## How I know what actually ran
 
-The job turned green, which is nice. But if I'm looking at a possible duplicate charge or trying to figure out who approved a change, a green job is a pretty thin answer. I want to see what was allowed, what ran, and how it ended.
+- **Did it finish?** The job record gives me a status and an outcome I can show the person waiting for the report. I used the job journal and the test API's request history to check where it picked up.
+- **Who approved it?** The approval history ties the reviewer's decision to the action and its outcome. In the [approval replay](/work/railgate/#approval-gate), the API saw zero calls before approval and one after.
+- **Where did the time go?** With OpenTelemetry export on, the worker's [job span](https://github.com/riefer02/railgate/blob/3ea45b40e593d7729bf2470d3a042ec89c2ded91/docs/observability-evidence.md) continues the request trace after the HTTP response. That's where I'd look if the job seemed slow.
 
-In the [replay](/work/railgate/) I can line up the job journal, the checkpoint, and the test API's request history to see where the worker picked up. The approval feed ties the request, the reviewer's decision, the execution that used it, and the result to the same action. Those records stay available in Postgres after the worker process is gone.
+> **If the ledger can't write, the call doesn't go out.** On routes with the [call ledger](https://github.com/riefer02/railgate/blob/3ea45b40e593d7729bf2470d3a042ec89c2ded91/docs/adr/0007-call-ledger.md) enabled, the gateway records the admission decision in a hash-chained ledger before dispatch.
 
-The gateway has a separate record for tool admission. On routes that opt in, it writes a hash-chained entry to the run's call ledger before dispatching a tool call. The entry records the decision, the rule that fired, and where the call fell in sequence. If the ledger write fails, the call stops there. Route and credential changes have their own verifiable audit chain. The ordinary request audit is batched, with metrics for dropped records when its queue fills. [Call ledger design](https://github.com/riefer02/railgate/blob/3ea45b40e593d7729bf2470d3a042ec89c2ded91/docs/adr/0007-call-ledger.md) · [Gateway audit records](https://github.com/riefer02/railgate/blob/3ea45b40e593d7729bf2470d3a042ec89c2ded91/README.md#audit-trail)
+## Where I'd try it first
 
-And then there's the question of where the time went. Railgate carries trace context through the gateway and saves the parent trace and span IDs with the job. With OpenTelemetry export configured, the runtime's job span can continue that trace after the admitting HTTP request finishes. I'd use the trace to see where the job spent its time, then check the ledger and approval records to see who was allowed to do what. The replay uses job and approval records from the local run. [Observability and evidence contract](https://github.com/riefer02/railgate/blob/3ea45b40e593d7729bf2470d3a042ec89c2ded91/docs/observability-evidence.md)
+I'd start with an overnight reconciliation job. If an API goes down on page twenty, the person opening the report in the morning should be able to tell whether it finished and whether they need to step in.
 
-## How the pieces fit together
+Workers claim jobs from the same Postgres queue, so I can add replicas to work through more jobs in parallel. I'd test database recovery and API routing separately before relying on it in production.
 
-The **gateway** authenticates callers, checks scopes and limits, and routes requests. The **runtime** handles work that can outlive the request, saving job state and checkpoints in Postgres and handing work to workers with leases. This run used two logical databases on one local Postgres instance. Both workers could reach Postgres, and the gateway pointed at a single runtime API. Keeping that API reachable during a replica failure also takes routing across healthy API replicas. I'd rehearse database failure and restore separately.
-
-## Where I would use this
-
-Say an overnight reconciliation job gets through twenty pages and an API goes down. When I look at that job the next morning, I want to know where it stopped, whether it picked back up, and if somebody needs to step in.
-
-For a first integration, I'd pick one workflow with a real owner, run it against representative test data, and rehearse a lost worker or an unavailable dependency at the point the team would least like to restart. If you'd like to do that with an existing API or internal tool, [get in touch through Rief Productions](https://riefproductions.com/services/ai-agent-integration/).
-
-## Reproduce it
-
-The [interactive replay](/work/railgate/) links to the exact source revision and includes a downloadable JSON record. Railgate's [chaos stack documentation](https://github.com/riefer02/railgate/blob/3ea45b40e593d7729bf2470d3a042ec89c2ded91/docs/chaos.md) includes local smoke tests for checkpoint resume, retry limits, approval behavior, and duplicate work across replicas.
+[Run the tests locally](https://github.com/riefer02/railgate/blob/3ea45b40e593d7729bf2470d3a042ec89c2ded91/docs/chaos.md) · [Talk through a workflow with me](https://riefproductions.com/services/ai-agent-integration/)
