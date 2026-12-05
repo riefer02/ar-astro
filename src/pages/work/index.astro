@@ -107,13 +107,13 @@ const structuredData = {
               {section.items.map((item) => (
                 <li>
                   <details class="group">
-                    <summary class="grid cursor-pointer list-none grid-cols-[1.5rem_minmax(0,auto)_minmax(0,1fr)_auto_1rem] items-center gap-x-3 py-2.5 transition-colors hover:bg-secondary/40 sm:gap-x-4 [&::-webkit-details-marker]:hidden">
-                      <span class="hidden font-mono text-xs tabular-nums text-muted-foreground sm:block">
+                    <summary class="flex cursor-pointer list-none items-center gap-3 py-2.5 transition-colors hover:bg-secondary/40 sm:gap-4 [&::-webkit-details-marker]:hidden">
+                      <span class="hidden w-6 shrink-0 font-mono text-xs tabular-nums text-muted-foreground sm:block">
                         {pad(item.index)}
                       </span>
 
-                      <span class="flex min-w-0 items-center gap-2">
-                        <span class="truncate text-sm font-semibold text-foreground">
+                      <span class="flex min-w-0 flex-1 items-center gap-2">
+                        <span class="shrink-0 text-sm font-semibold text-foreground">
                           {item.name}
                         </span>
                         {item.internal && (
@@ -121,18 +121,17 @@ const structuredData = {
                             Write-up
                           </span>
                         )}
+                        <span class="hidden min-w-0 truncate text-sm text-muted-foreground md:block">
+                          {item.subheader}
+                        </span>
                       </span>
 
-                      <span class="hidden truncate text-sm text-muted-foreground md:block">
-                        {item.subheader}
-                      </span>
-
-                      <span class="hidden font-mono text-xs tabular-nums text-muted-foreground md:block">
+                      <span class="hidden shrink-0 font-mono text-xs tabular-nums text-muted-foreground md:block">
                         {item.year}
                       </span>
 
                       <svg
-                        class="h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
+                        class="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
