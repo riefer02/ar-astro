@@ -30,8 +30,8 @@ const source = `https://github.com/riefer02/railgate/tree/${recording.commit}`;
       <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{headline}</h1>
       <p class="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
         One worker goes down in the middle of a job. A second worker takes over
-        from the checkpoint and finishes it. Step through what the workers,
-        database, and test upstream recorded.
+        from the checkpoint and finishes it. Step through the job journal,
+        approval events, and requests recorded by the test API.
       </p>
       <div class="mt-6 flex flex-wrap items-center gap-3">
         <a class="btn-grounded-primary" href="#worker-recovery">Replay the crash</a>
@@ -61,6 +61,7 @@ const source = `https://github.com/riefer02/railgate/tree/${recording.commit}`;
         deployment would still need.
       </p>
       <div class="mt-4 flex flex-wrap gap-x-5 gap-y-3 font-medium text-primary">
+        <a class="hover:underline" href={`${railgatePostPath}#how-i-know-what-actually-ran`}>How Railgate audits and traces work</a>
         <a class="hover:underline" href={source}>Source at {recording.commit.slice(0, 7)}</a>
         <a class="hover:underline" href={`${source}/docs/chaos.md`}>Chaos test instructions</a>
         <a class="hover:underline" href={`${railgateWorkPath}replay.json`} download="railgate-replay.json">Download replay data</a>

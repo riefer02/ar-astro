@@ -1,7 +1,7 @@
 ---
-title: "What Happens When a Railgate Worker Dies Mid-Job?"
+title: "What Happens When a Background Worker Dies Mid-Job?"
 pubDate: 2026-12-05
-description: "I killed a Rust worker after it saved a checkpoint. Here is how Railgate's surviving worker took over, what the evidence shows, and where the design fits."
+description: "I killed a worker during a report job. A second Railgate worker resumed from a Postgres checkpoint. The audit trail shows what actually ran."
 author: "Andrew Riefenstahl"
 image:
   url: "@/assets/images/railgate-recovery-replay.png"
@@ -10,6 +10,8 @@ tags:
   - "Railgate"
   - "Rust"
   - "Fault tolerance"
+  - "Auditability"
+  - "Observability"
   - "Agent infrastructure"
   - "PostgreSQL"
 ---
@@ -41,6 +43,16 @@ That distinction matters in production. Lease expiry recovers work from a worker
 For a separate [approval-gated read](/work/railgate/#approval-gate), the interesting number was zero. That's how many calls the test API had received while the approval was waiting. Once a separate test identity approved it, the runtime used that decision and made one read. The approval feed recorded the whole sequence.
 
 The useful part is that approval is tied to the action the runtime prepared. It can record what was requested, who decided, and which execution consumed the decision. The fixture uses a read that finishes in a single page. It demonstrates the approval lifecycle with synthetic identities and records.
+
+## How I know what actually ran
+
+The job turned green, which is nice. But if I'm looking at a possible duplicate charge or trying to figure out who approved a change, a green job is a pretty thin answer. I want to see what was allowed, what ran, and how it ended.
+
+For this replay, I put the runtime's job journal next to the checkpoint and the test API's request history. That's how I could tell the second worker retried cursor `1` with the same idempotency key. In the approval run, the feed tied the reviewer's decision to the action that used it and recorded the result. You can open the captured evidence under each step in the [replay](/work/railgate/).
+
+The gateway has a separate record for tool admission. On routes that opt in, it writes a hash-chained entry to the run's call ledger before dispatching a tool call. The entry records the decision, the rule that fired, and where the call fell in sequence. If the ledger write fails, the call stops there. Route and credential changes have their own verifiable audit chain. The ordinary request audit is batched, with metrics for dropped records when its queue fills. [Call ledger design](https://github.com/riefer02/railgate/blob/3ea45b40e593d7729bf2470d3a042ec89c2ded91/docs/adr/0007-call-ledger.md) · [Gateway audit records](https://github.com/riefer02/railgate/blob/3ea45b40e593d7729bf2470d3a042ec89c2ded91/README.md#audit-trail)
+
+And then there's the question of where the time went. Railgate carries trace context through the gateway and saves the parent trace and span IDs with the job. With OpenTelemetry export configured, the runtime's job span can continue that trace after the admitting HTTP request finishes. I'd use the trace to see where the job spent its time, then check the ledger and approval records to see who was allowed to do what. The public replay shows the recorded job and approval events. [Observability and evidence contract](https://github.com/riefer02/railgate/blob/3ea45b40e593d7729bf2470d3a042ec89c2ded91/docs/observability-evidence.md)
 
 ## How the pieces fit together
 
