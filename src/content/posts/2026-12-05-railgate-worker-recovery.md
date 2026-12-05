@@ -40,35 +40,27 @@ That distinction matters in production. Lease expiry recovers work from a worker
 
 ## What happens when an action needs a decision
 
-For a separate [approval-gated read](/work/railgate/#approval-gate), the interesting number was zero. That's how many calls the test API had received while the approval was waiting. Once a separate test identity approved it, the runtime used that decision and made one read. The approval feed recorded the whole sequence.
-
-The useful part is that approval is tied to the action the runtime prepared. It can record what was requested, who decided, and which execution consumed the decision. The fixture uses a read that finishes in a single page. It demonstrates the approval lifecycle with synthetic identities and records.
+For a separate, single-page [approval-gated read](/work/railgate/#approval-gate), the interesting number was zero. That's how many calls the test API had received while the approval was waiting. Once a separate test identity approved the action, the runtime used that decision and made one read.
 
 ## How I know what actually ran
 
 The job turned green, which is nice. But if I'm looking at a possible duplicate charge or trying to figure out who approved a change, a green job is a pretty thin answer. I want to see what was allowed, what ran, and how it ended.
 
-For this replay, I put the runtime's job journal next to the checkpoint and the test API's request history. That's how I could tell the second worker retried cursor `1` with the same idempotency key. In the approval run, the feed tied the reviewer's decision to the action that used it and recorded the result. You can open the captured evidence under each step in the [replay](/work/railgate/).
+In the [replay](/work/railgate/) I can line up the job journal, the checkpoint, and the test API's request history to see where the worker picked up. The approval feed ties the request, the reviewer's decision, the execution that used it, and the result to the same action. Those records stay available in Postgres after the worker process is gone.
 
 The gateway has a separate record for tool admission. On routes that opt in, it writes a hash-chained entry to the run's call ledger before dispatching a tool call. The entry records the decision, the rule that fired, and where the call fell in sequence. If the ledger write fails, the call stops there. Route and credential changes have their own verifiable audit chain. The ordinary request audit is batched, with metrics for dropped records when its queue fills. [Call ledger design](https://github.com/riefer02/railgate/blob/3ea45b40e593d7729bf2470d3a042ec89c2ded91/docs/adr/0007-call-ledger.md) · [Gateway audit records](https://github.com/riefer02/railgate/blob/3ea45b40e593d7729bf2470d3a042ec89c2ded91/README.md#audit-trail)
 
-And then there's the question of where the time went. Railgate carries trace context through the gateway and saves the parent trace and span IDs with the job. With OpenTelemetry export configured, the runtime's job span can continue that trace after the admitting HTTP request finishes. I'd use the trace to see where the job spent its time, then check the ledger and approval records to see who was allowed to do what. The public replay shows the recorded job and approval events. [Observability and evidence contract](https://github.com/riefer02/railgate/blob/3ea45b40e593d7729bf2470d3a042ec89c2ded91/docs/observability-evidence.md)
+And then there's the question of where the time went. Railgate carries trace context through the gateway and saves the parent trace and span IDs with the job. With OpenTelemetry export configured, the runtime's job span can continue that trace after the admitting HTTP request finishes. I'd use the trace to see where the job spent its time, then check the ledger and approval records to see who was allowed to do what. The replay uses job and approval records from the local run. [Observability and evidence contract](https://github.com/riefer02/railgate/blob/3ea45b40e593d7729bf2470d3a042ec89c2ded91/docs/observability-evidence.md)
 
 ## How the pieces fit together
 
-The **gateway** handles the request boundary. It authenticates callers, resolves routes, checks scopes and limits, and proxies traffic to configured upstreams. The **runtime** owns long-running work. It records job state and checkpoints, hands work to lease-based workers, and records approvals and outcomes. The services have separate databases in the reference architecture. In this test I used two logical databases on one local Postgres instance.
-
-That split lets a request get an answer quickly while the actual work takes its time. A worker can disappear and a replacement can read the durable state. Operators can inspect the journal even after the process that started the job is gone.
-
-The run tests recovery from one worker loss, with a healthy replica and reachable Postgres. The gateway in this fixture routes to a single runtime API. A deployment that needs its job API to stay available through the same failure also needs routing across healthy API replicas. Database availability, backups, and restore tests are separate operating concerns.
+The **gateway** authenticates callers, checks scopes and limits, and routes requests. The **runtime** handles work that can outlive the request, saving job state and checkpoints in Postgres and handing work to workers with leases. This run used two logical databases on one local Postgres instance. Both workers could reach Postgres, and the gateway pointed at a single runtime API. Keeping that API reachable during a replica failure also takes routing across healthy API replicas. I'd rehearse database failure and restore separately.
 
 ## Where I would use this
 
-Say an overnight reconciliation job gets through twenty pages and an API goes down. When I look at that job the next morning, I want to know where it stopped, whether it picked back up, and if somebody needs to step in. That's the kind of workflow I'd start with. A customer data export or a big internal report has the same shape.
+Say an overnight reconciliation job gets through twenty pages and an API goes down. When I look at that job the next morning, I want to know where it stopped, whether it picked back up, and if somebody needs to step in.
 
-For workflows that change something important, such as provisioning access or writing back to a finance system, the human decision needs to be tied to the exact action. Before adding writes I would choose one connector, confirm the destination's idempotency behavior, define who may approve it, and practice reconciling an outcome when the response gets lost.
-
-I would start an integration by picking a single workflow with a real owner. Then I would run it against representative test data and rehearse the failures the team is likely to see. If you'd like to do that with an existing API or internal tool, [get in touch through Rief Productions](https://riefproductions.com/services/ai-agent-integration/).
+For a first integration, I'd pick one workflow with a real owner, run it against representative test data, and rehearse a lost worker or an unavailable dependency at the point the team would least like to restart. If you'd like to do that with an existing API or internal tool, [get in touch through Rief Productions](https://riefproductions.com/services/ai-agent-integration/).
 
 ## Reproduce it
 
