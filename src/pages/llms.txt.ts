@@ -81,6 +81,7 @@ export const GET: APIRoute = async () => {
     `- Every post has a Markdown twin: drop the trailing slash from the post URL and append \`.md\`, for example ${absolute("/posts/2026-12-05-railgate-worker-recovery.md")}`,
     `- [Hire and availability](${absolute("/hire.md")})`,
     `- [Resume](${absolute("/resume.md")})`,
+    "- MCP server: `@riefer02/portfolio-mcp` exposes this site as callable read-only tools over stdio (`get_profile`, `get_hire_terms`, `list_projects`, `get_project`, `search_writing`, `get_post`, `get_resume`), with hard output caps. Install with `npx -y @riefer02/portfolio-mcp`. Source: https://github.com/riefer02/portfolio-mcp",
     `- [Full corpus](${absolute("/llms-full.txt")})`,
     `- [Sitemap](${absolute("/sitemap-index.xml")})`,
     `- [RSS](${absolute("/rss.xml")})`,

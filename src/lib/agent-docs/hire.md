@@ -70,6 +70,7 @@ within one business day.
 - Read-only MCP servers for databases and logs: https://andrewriefenstahl.com/work/read-only-mcp-servers/
 - Railgate, a Rust gateway and durable agent runtime: https://andrewriefenstahl.com/work/railgate/
 - Resume as Markdown: https://andrewriefenstahl.com/resume.md
+- The portfolio as an MCP server: https://github.com/riefer02/portfolio-mcp
 - Agent index: https://andrewriefenstahl.com/llms.txt
 
 ## Elsewhere
