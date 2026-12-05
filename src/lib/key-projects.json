@@ -184,7 +184,7 @@
   {
    "name": "Railgate",
    "subheader": "Rust HTTP/MCP Gateway & Durable Agent Runtime",
-   "url": "https://github.com/riefer02/railgate",
+   "url": "/work/railgate/",
    "year": "2026",
    "description": "An open-source Rust reference implementation with two independently deployable services. The gateway handles HTTP and MCP traffic with scoped access, limits, and audit records. The runtime handles checkpointed jobs, retries, and approvals tied to individual actions.",
    "technologies": [
