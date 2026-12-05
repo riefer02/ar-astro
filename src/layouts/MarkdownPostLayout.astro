@@ -5,6 +5,7 @@ import { Button } from "../components/ui/button";
 import { Toaster } from "../components/ui/toaster";
 import { toast } from "../hooks/use-toast";
 import ShareButton from "../components/ShareButton";
+import CopyForAI from "../components/CopyForAI.astro";
 import PostNavigation from "../components/PostNavigation.astro";
 import RelatedPosts from "../components/RelatedPosts.astro";
 import { Image } from "astro:assets";
@@ -220,8 +221,9 @@ const articleStructuredData = {
       </div>
 
       <!-- Share Button -->
-      <div class="mt-12 flex justify-center">
+      <div class="mt-12 flex flex-col items-center justify-center gap-4">
         <ShareButton url={fullUrl} client:load />
+        <CopyForAI href={`/posts/${currentSlug}.md`} />
       </div>
 
       <!-- Post Navigation (Prev/Next) -->

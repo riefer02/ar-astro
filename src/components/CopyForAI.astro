@@ -1,0 +1,93 @@
+---
+interface Props {
+  /** Absolute or root-relative path to the Markdown version of this page. */
+  href: string;
+  label?: string;
+}
+
+const { href, label = "Copy for AI" } = Astro.props;
+---
+
+<div class="copy-for-ai inline-flex flex-wrap items-center gap-3" data-md={href}>
+  <button type="button" class="btn-grounded-outline text-sm" data-copy>
+    <span data-copy-label>{label}</span>
+  </button>
+  <a
+    class="text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+    href={href}
+  >
+    Markdown
+  </a>
+  <span class="sr-only" role="status" aria-live="polite" data-status></span>
+</div>
+
+<script>
+  // Safari drops the user activation if the clipboard write waits on a fetch, so
+  // the Markdown is fetched ahead of time and the click path stays synchronous.
+  // The plain Markdown link is always there as the fallback.
+  const cache = new Map<string, string>();
+
+  const load = async (href: string): Promise<string> => {
+    const hit = cache.get(href);
+    if (hit !== undefined) return hit;
+    const response = await fetch(href, { headers: { Accept: "text/markdown" } });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const text = await response.text();
+    cache.set(href, text);
+    return text;
+  };
+
+  document.querySelectorAll<HTMLElement>(".copy-for-ai").forEach((root) => {
+    const href = root.dataset.md;
+    const button = root.querySelector<HTMLButtonElement>("[data-copy]");
+    const labelEl = root.querySelector<HTMLElement>("[data-copy-label]");
+    const statusEl = root.querySelector<HTMLElement>("[data-status]");
+    if (!href || !button || !labelEl || !statusEl) return;
+
+    const original = labelEl.textContent ?? "Copy for AI";
+    let timer = 0;
+
+    const announce = (message: string) => {
+      statusEl.textContent = "";
+      window.setTimeout(() => {
+        statusEl.textContent = message;
+      }, 50);
+    };
+
+    const idle = window.requestIdleCallback ?? ((fn: () => void) => window.setTimeout(fn, 250));
+    idle(() => {
+      void load(href).catch(() => {
+        /* the Markdown link still works */
+      });
+    });
+
+    button.addEventListener("click", async () => {
+      window.clearTimeout(timer);
+
+      let text = cache.get(href);
+      if (text === undefined) {
+        // Not cached yet: the write will land outside the activation window on
+        // Safari. Try anyway, then point at the link rather than a blocked popup.
+        try {
+          text = await load(href);
+        } catch {
+          labelEl.textContent = original;
+          announce("Copy failed. Use the Markdown link instead.");
+          return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        labelEl.textContent = "Copied";
+        announce("Markdown copied to the clipboard.");
+        timer = window.setTimeout(() => {
+          labelEl.textContent = original;
+        }, 2500);
+      } catch {
+        labelEl.textContent = original;
+        announce("Copy failed. Use the Markdown link instead.");
+      }
+    });
+  });
+</script>

@@ -1,0 +1,186 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { organizationUrl, personId, siteUrl } from "../../lib/site";
+import { email, socials } from "../../lib/socials";
+import { PROJECT_FLOOR_USD, RATE_FLOOR_USD } from "../../lib/hire";
+
+const headline = "Work with me";
+const description =
+  "Andrew Riefenstahl is available for contract work, fixed-scope projects, and senior remote roles. Senior software engineer for agent systems, MCP servers, backend platforms, and the infrastructure they run on. Based in South Austin, Texas.";
+const url = new URL("/hire/", siteUrl).href;
+
+const RATE_FLOOR = RATE_FLOOR_USD;
+const PROJECT_FLOOR = PROJECT_FLOOR_USD;
+
+const engagements = [
+  {
+    name: "Contract",
+    term: "15 to 30 hours a week",
+    body: "Ongoing work alongside your team. Best fit is agent systems, MCP servers, backend platforms, or an integration that has to survive production traffic and an audit trail.",
+    detail: "Hourly, invoiced every two weeks.",
+  },
+  {
+    name: "Fixed-scope project",
+    term: "A defined deliverable",
+    body: "An MCP server suite, a gateway, an evaluation harness, a migration, or a platform rebuild. Scoped and quoted before work starts, with the source and a written handover at the end.",
+    detail: "Quoted per project, 50% up front.",
+  },
+  {
+    name: "Full-time",
+    term: "Senior individual contributor",
+    body: "Open to joining a team. Fully remote in the United States, or hybrid at one or two days a week in an Austin office with a reasonable commute from South Austin.",
+    detail: "No relocation.",
+  },
+];
+
+const terms = [
+  { label: "Rate", value: `From $${RATE_FLOOR} per hour` },
+  { label: "Fixed scope", value: `From $${PROJECT_FLOOR.toLocaleString("en-US")} per project` },
+  { label: "Commitment", value: "15 to 30 billable hours a week" },
+  { label: "Timezone", value: "US Central (America/Chicago), UTC-6 in winter and UTC-5 in summer. Plenty of overlap with US and EU mornings." },
+  { label: "Start", value: "Within two weeks of an agreed scope" },
+  { label: "Paperwork", value: "1099 or corp-to-corp through Rief Productions LLC" },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  name: `${headline} | Andrew Riefenstahl`,
+  description,
+  url,
+  mainEntity: { "@id": personId },
+};
+---
+
+<Layout metaTags={{ title: `${headline} | Andrew Riefenstahl`, description, url }} structuredData={structuredData}>
+  <article class="container mx-auto max-w-3xl px-4 py-8 md:py-10">
+    <nav aria-label="Breadcrumb" class="text-sm font-medium">
+      <a href="/" class="text-primary hover:underline">Home</a>
+      <span class="mx-1.5 text-muted-foreground" aria-hidden="true">/</span>
+      <span class="text-muted-foreground" aria-current="page">Hire</span>
+    </nav>
+
+    <header class="mt-4 border-b border-border pb-6">
+      <p class="mb-3 inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <span class="inline-block h-2 w-2 rounded-full bg-primary" aria-hidden="true"></span>
+        Open to new work
+      </p>
+      <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{headline}</h1>
+      <p class="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
+        I build agent systems and the platforms they run on: MCP servers,
+        LangGraph orchestration, retrieval, cost controls, and the database and
+        HTTP layers underneath. Seven years of production work, most recently a
+        multi-tenant platform for two client teams at Fetch.ai and Flockx.
+      </p>
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <a class="btn-grounded-primary" href={`mailto:${email}?subject=Contract%20work`}>Email me</a>
+        <a class="btn-grounded-outline" href="/work/">See the work</a>
+      </div>
+    </header>
+
+    <section class="mt-8" aria-labelledby="engagements">
+      <h2 id="engagements" class="text-xl font-semibold text-foreground">Three ways to work together</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-3">
+        {engagements.map((engagement) => (
+          <div class="rounded-lg border border-border p-4">
+            <h3 class="text-base font-semibold text-foreground">{engagement.name}</h3>
+            <p class="mt-0.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              {engagement.term}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{engagement.body}</p>
+            <p class="mt-2 text-sm font-medium text-foreground">{engagement.detail}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-9" aria-labelledby="terms">
+      <h2 id="terms" class="text-xl font-semibold text-foreground">Terms</h2>
+      <dl class="mt-3 divide-y divide-border rounded-lg border border-border">
+        {terms.map((term) => (
+          <div class="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:gap-6">
+            <dt class="w-32 shrink-0 text-sm font-semibold text-foreground">{term.label}</dt>
+            <dd class="text-sm leading-relaxed text-muted-foreground">{term.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+        That rate is a floor, not a fixed quote. It covers senior work on systems
+        that have to stay correct under load, which is the only kind I take on.
+        Smaller or exploratory engagements are usually better as a fixed-scope
+        project than as hours.
+      </p>
+    </section>
+
+    <section class="mt-9" aria-labelledby="where">
+      <h2 id="where" class="text-xl font-semibold text-foreground">Where I work</h2>
+      <div class="prose mt-3 max-w-none text-muted-foreground dark:prose-invert">
+        <ul>
+          <li><strong>Remote first.</strong> Fully remote in the United States is the default and the preference.</li>
+          <li><strong>South Austin, Texas.</strong> Hybrid is fine at one or two days a week for an Austin-area office with a reasonable commute from South Austin.</li>
+          <li><strong>No relocation.</strong> Not moving for a role.</li>
+          <li><strong>Availability is flexible.</strong> The hours above are a shape, not a contract. It depends on what I am already carrying, and I will tell you honestly if the timing does not fit.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="mt-9" aria-labelledby="fit">
+      <h2 id="fit" class="text-xl font-semibold text-foreground">What I am a good fit for</h2>
+      <div class="prose mt-3 max-w-none text-muted-foreground dark:prose-invert">
+        <ul>
+          <li>Giving an agent governed access to a real system, with limits that hold when the model misbehaves.</li>
+          <li>Multi-tenant backends in Python and TypeScript, especially ones that already have agents sitting on top.</li>
+          <li>Taking something that demoed well and making it survive production, with tracing, retries, and a cost ceiling.</li>
+          <li>Cutting a platform over to a new stack without losing the editorial or admin workflows people depend on.</li>
+        </ul>
+        <p>
+          I am not a fit for crypto, web3, defense, intelligence, or weapons work.
+          Those are the only hard exclusions.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-9" aria-labelledby="start">
+      <h2 id="start" class="text-xl font-semibold text-foreground">How to start</h2>
+      <p class="mt-3 leading-relaxed text-muted-foreground">
+        Email <a class="font-medium text-primary hover:underline" href={`mailto:${email}?subject=Contract%20work`}>{email}</a>
+        with three things: what you are building, where it is stuck, and roughly
+        when you need it. A paragraph is enough. I answer within one business day.
+      </p>
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <a class="btn-grounded-primary" href={`mailto:${email}?subject=Contract%20work`}>Start a conversation</a>
+        <a class="btn-grounded-outline" href={organizationUrl}>Rief Productions</a>
+      </div>
+    </section>
+
+    <section class="mt-9 border-t border-border pt-6" aria-labelledby="proof">
+      <h2 id="proof" class="text-xl font-semibold text-foreground">Proof, quickly</h2>
+      <ul class="mt-3 space-y-2 text-sm leading-relaxed">
+        <li>
+          <a class="font-medium text-primary hover:underline" href="/work/read-only-mcp-servers/">Read-only MCP servers for databases and logs</a>
+          <span class="text-muted-foreground">, how the access model is enforced at the database, not the prompt.</span>
+        </li>
+        <li>
+          <a class="font-medium text-primary hover:underline" href="/work/railgate/">Railgate</a>
+          <span class="text-muted-foreground">, a Rust gateway and durable agent runtime where a worker dies mid-job and another finishes it.</span>
+        </li>
+        <li>
+          <a class="font-medium text-primary hover:underline" href="/resume.md">Resume, as Markdown</a>
+          <span class="text-muted-foreground">, if you would rather read plain text than a PDF.</span>
+        </li>
+        <li>
+          <a class="font-medium text-primary hover:underline" href="/llms.txt">Agent index</a>
+          <span class="text-muted-foreground">, if an assistant is the one doing the reading.</span>
+        </li>
+      </ul>
+      <p class="mt-4 text-sm text-muted-foreground">
+        {socials.filter((s) => s.name !== "Email").map((s, i) => (
+          <>
+            {i > 0 && " · "}
+            <a class="hover:text-foreground" href={s.url}>{s.name}</a>
+          </>
+        ))}
+      </p>
+    </section>
+  </article>
+</Layout>

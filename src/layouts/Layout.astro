@@ -5,6 +5,7 @@ import Favicon from "../components/Favicon.astro";
 import { socials } from "../lib/socials";
 import { description, jobTitle, name, organizationId, organizationUrl, personId, siteUrl } from "../lib/site";
 import ogImage from "../assets/ar-ogimage-optimized.jpg";
+import { makesOffer, seeks } from "../lib/hire";
 import "../styles/globals.css";
 interface Props {
   metaTags: {
@@ -66,6 +67,8 @@ const personStructuredData = {
     "Model Context Protocol",
     "AI agent orchestration",
   ],
+  seeks,
+  makesOffer,
 };
 
 const structuredDataItems = [

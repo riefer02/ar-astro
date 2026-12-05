@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import RailgateReplay from "../../components/RailgateReplay.astro";
-import replayImage from "../../assets/images/railgate-recovery-replay.png";
+import CopyForAI from "../../components/CopyForAI.astro";
+import RailgateReplay from "../../components/RailgateReplay.astro";import replayImage from "../../assets/images/railgate-recovery-replay.png";
 import { organizationUrl, personId, railgatePostPath, railgateWorkPath, siteUrl } from "../../lib/site";
 import recording from "../../lib/railgate-replay.json";
 
@@ -42,6 +42,7 @@ const repository = "https://github.com/riefer02/railgate";
       <div class="mt-4 flex flex-wrap items-center gap-3">
         <a class="btn-grounded-primary" href="#worker-recovery">Replay the crash</a>
         <a class="btn-grounded-outline" href={railgatePostPath}>Read the case study</a>
+        <CopyForAI href="/work/railgate.md" />
       </div>
     </header>
 

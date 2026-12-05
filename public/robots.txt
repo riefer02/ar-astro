@@ -1,3 +1,76 @@
+# andrewriefenstahl.com
+# Everything here is public. Humans, search crawlers, and AI agents are all welcome.
+# Agent index: https://andrewriefenstahl.com/llms.txt
+
 User-agent: *
-Disallow:
+Allow: /
+
+# --- Search and assistant crawlers, explicitly allowed ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# --- Coding agents see the log fingerprints, not these names. Same policy: read everything. ---
+User-agent: curl
+Allow: /
+
+User-agent: axios
+Allow: /
+
+User-agent: got
+Allow: /
+
+User-agent: Colly
+Allow: /
+
 Sitemap: https://andrewriefenstahl.com/sitemap-index.xml

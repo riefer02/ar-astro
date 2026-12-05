@@ -1,15 +1,104 @@
 ---
 // Analytics.astro
-// Define any props or imports you need
+// Google Analytics 4 plus a small segment for AI assistant and agent traffic.
+// Agents arrive from a chat referral or with no referrer and an HTTP client
+// fingerprint, and neither shows up as a normal session. This tags what it can.
+//
+// Caveat worth knowing: this only fires when JavaScript runs, so a crawler or a
+// direct Markdown fetch is invisible here. Server logs are the only way to see
+// those, and the site is static, so the AI-agent share is undercounted by design.
 ---
 
-<script>
+<script is:inline>
   window.dataLayer = window.dataLayer || [];
   function gtag() {
     dataLayer.push(arguments);
   }
   gtag("js", new Date());
   gtag("config", "G-X0GP8G25YE");
+
+  (() => {
+    // Hostname, not URL: a substring test over the whole referrer matches
+    // things like "notchatgpt.com" and every page that links out normally.
+    var HOSTS = [
+      ["chatgpt.com", "chatgpt"],
+      ["chat.openai.com", "chatgpt"],
+      ["platform.openai.com", "chatgpt"],
+      ["claude.ai", "claude"],
+      ["gemini.google.com", "gemini"],
+      ["bard.google.com", "gemini"],
+      ["perplexity.ai", "perplexity"],
+      ["copilot.microsoft.com", "copilot"],
+      ["bing.com", "copilot"],
+      ["grok.com", "grok"],
+      ["x.ai", "grok"],
+      ["deepseek.com", "deepseek"],
+      ["chat.deepseek.com", "deepseek"],
+      ["mistral.ai", "mistral"],
+      ["chat.mistral.ai", "mistral"],
+      ["poe.com", "poe"],
+      ["phind.com", "phind"],
+      ["you.com", "you"],
+      ["kagi.com", "kagi"],
+      ["duck.ai", "duckduckgo"],
+      ["meta.ai", "meta-ai"],
+    ];
+
+    // Only self-identifying tags count. Any ?ref= value used to emit an event,
+    // which turned ordinary campaign links into fake AI traffic.
+    var TAGS = [
+      "chatgpt",
+      "claude",
+      "gemini",
+      "perplexity",
+      "copilot",
+      "grok",
+      "deepseek",
+      "mistral",
+      "llm",
+      "mcp",
+      "agent",
+      "llms-txt",
+      "llms",
+    ];
+
+    var source = "";
+    var referrerHost = "";
+
+    try {
+      if (document.referrer) {
+        referrerHost = new URL(document.referrer).hostname.toLowerCase();
+      }
+    } catch (error) {
+      referrerHost = "";
+    }
+
+    for (var i = 0; i < HOSTS.length; i += 1) {
+      var host = HOSTS[i][0];
+      if (referrerHost === host || referrerHost.endsWith("." + host)) {
+        source = HOSTS[i][1];
+        break;
+      }
+    }
+
+    if (!source) {
+      try {
+        var tagged = (new URLSearchParams(window.location.search).get("ref") || "")
+          .toLowerCase()
+          .trim();
+        if (tagged && TAGS.indexOf(tagged) !== -1) source = "ref:" + tagged;
+      } catch (error) {
+        /* ignore */
+      }
+    }
+
+    if (!source) return;
+
+    gtag("event", "ai_referral", {
+      ai_source: source,
+      page_location: window.location.href,
+      referrer_host: referrerHost || "(none)",
+    });
+  })();
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-X0GP8G25YE"
-></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X0GP8G25YE"></script>

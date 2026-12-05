@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import CopyForAI from "../../components/CopyForAI.astro";
 import { mcpCaseStudyPath, organizationUrl, personId, railgateWorkPath, siteUrl } from "../../lib/site";
 
 const headline = "Designing read-only MCP servers for databases and logs";
@@ -84,9 +85,12 @@ const structuredData = {
     </div>
 
     <div class="mt-9 border-t border-border pt-7">
-      <a href={`${organizationUrl}services/ai-agent-integration/`} class="btn-grounded-primary">
-        AI agent integration consulting
-      </a>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href={`${organizationUrl}services/ai-agent-integration/`} class="btn-grounded-primary">
+          AI agent integration consulting
+        </a>
+        <CopyForAI href="/work/read-only-mcp-servers.md" />
+      </div>
     </div>
   </article>
 </Layout>

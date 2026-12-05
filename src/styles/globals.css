@@ -213,6 +213,16 @@
     @apply py-16 md:py-24;
   }
 
+  /* Filled primary surfaces in dark mode.
+     --primary is a mid-green accent at 46% lightness. Near-white text on it is
+     3.12:1, below the 4.5:1 AA minimum. --primary-foreground cannot simply be
+     darkened because the header chrome also uses it for light nav text on a dark
+     forest background. So the override is scoped to primary used as a fill. */
+  .dark .btn-grounded-primary,
+  .dark .bg-primary.text-primary-foreground {
+    color: hsl(var(--background));
+  }
+
   /* Shared card hover lift — kept subtle for a calmer, formal feel */
   .card-lift {
     @apply transition-all duration-300 hover:-translate-y-0.5;

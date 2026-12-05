@@ -7,6 +7,7 @@ const year = new Date().getFullYear();
 const nav = [
   { href: "/", label: "Home" },
   { href: "/work/", label: "Work" },
+  { href: "/hire/", label: "Hire" },
   { href: "https://riefproductions.com/", label: "Rief Productions", external: true },
   { href: "/posts/", label: "Writing" },
   { href: "/contact/", label: "Contact" },
@@ -56,12 +57,16 @@ const nav = [
       class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border/50 pt-6 text-sm text-muted-foreground md:flex-row"
     >
       <p>&copy; {year} Andrew Riefenstahl</p>
-      <a
-        href="/games/dragon-quest/"
-        class="inline-flex items-center px-2 py-3 text-xs text-muted-foreground/70 no-underline transition-colors hover:text-muted-foreground"
-        aria-label="Secret: play the dragon game"
-        >🐉</a
-      >
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+        <a href="/resume.md" class="transition-colors hover:text-foreground">Resume (Markdown)</a>
+        <a href="/llms.txt" class="transition-colors hover:text-foreground">Agent index</a>
+        <a
+          href="/games/dragon-quest/"
+          class="inline-flex items-center px-2 py-3 text-xs text-muted-foreground/70 no-underline transition-colors hover:text-muted-foreground"
+          aria-label="Secret: play the dragon game"
+          >🐉</a
+        >
+      </div>
     </div>
   </div>
 </footer>
