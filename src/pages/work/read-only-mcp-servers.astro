@@ -1,6 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { mcpCaseStudyPath, organizationUrl, personId, siteUrl } from "../../lib/site";
+import { mcpCaseStudyPath, organizationUrl, personId, railgateWorkPath, siteUrl } from "../../lib/site";
 
 const headline = "Designing read-only MCP servers for databases and logs";
 const description =
@@ -74,8 +74,9 @@ const structuredData = {
       </ul>
       <p>
         For an implementation that also handles approvals for actions,
-        see <a href="https://github.com/riefer02/railgate">Railgate</a>, a
-        Rust reference gateway and durable agent runtime.
+        see the <a href={railgateWorkPath}>Railgate recovery replay</a>, which
+        shows a Rust agent runtime handling a lost worker, a transient failure,
+        and an approval-gated read.
       </p>
     </div>
 

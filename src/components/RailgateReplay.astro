@@ -1,0 +1,206 @@
+---
+interface ReplayEvent {
+  elapsedMs: number;
+  title: string;
+  description: string;
+  source: string;
+  tone: string;
+  evidence: Record<string, unknown>;
+}
+
+interface Props {
+  scenario: {
+    id: string;
+    title: string;
+    summary: string;
+    events: ReplayEvent[];
+  };
+}
+
+const { scenario } = Astro.props;
+const elapsed = (ms: number) => `+${(ms / 1000).toFixed(2)}s`;
+---
+
+<section id={scenario.id} class="scroll-mt-8" aria-labelledby={`${scenario.id}-title`}>
+  <header class="mb-5">
+    <h2 id={`${scenario.id}-title`} class="text-2xl font-semibold tracking-tight">{scenario.title}</h2>
+    <p class="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{scenario.summary}</p>
+  </header>
+
+  <railgate-replay class="grounded-panel block rounded-xl">
+    <div hidden data-controls>
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-border px-4 py-3 sm:px-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" class="transport bg-primary text-primary-foreground" data-play>Play replay</button>
+          <button type="button" class="transport border border-border" data-previous>Previous</button>
+          <button type="button" class="transport border border-border" data-next>Next</button>
+        </div>
+        <div class="grow font-mono text-xs text-muted-foreground sm:text-right" data-position></div>
+      </div>
+    </div>
+
+    <div class="md:grid md:grid-cols-[minmax(14rem,1fr)_minmax(0,1.55fr)]">
+      <ol hidden data-timeline class="border-b border-border p-2 md:border-b-0 md:border-r">
+        {
+          scenario.events.map((event, index) => (
+            <li>
+              <button
+                type="button"
+                data-step={index}
+                aria-controls={`${scenario.id}-event-${index}`}
+                class="timeline-step grid w-full grid-cols-[4.8rem_minmax(0,1fr)] items-start gap-2 rounded-md px-3 py-2 text-left text-sm"
+              >
+                <span class="font-mono text-xs tabular-nums text-muted-foreground">{elapsed(event.elapsedMs)}</span>
+                <span>{event.title}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="min-w-0">
+        {
+          scenario.events.map((event, index) => (
+            <article
+              id={`${scenario.id}-event-${index}`}
+              data-event
+              data-elapsed={event.elapsedMs}
+              class="border-b border-border p-5 last:border-b-0 sm:p-6"
+            >
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-muted-foreground">
+                <time class="tabular-nums" datetime={`PT${event.elapsedMs / 1000}S`}>{elapsed(event.elapsedMs)}</time>
+                <span class="source flex items-center gap-2" data-tone={event.tone}>{event.source}</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold">{event.title}</h3>
+              <p class="mt-2 leading-relaxed text-muted-foreground">{event.description}</p>
+              <details class="mt-5 rounded-lg border border-border bg-background">
+                <summary class="cursor-pointer px-4 py-3 text-sm font-medium">View captured evidence</summary>
+                <pre class="overflow-x-auto border-t border-border p-4 font-mono text-xs leading-relaxed"><code>{JSON.stringify(event.evidence, null, 2)}</code></pre>
+              </details>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+    <p class="sr-only" aria-live="polite" data-announcement></p>
+  </railgate-replay>
+</section>
+
+<style>
+  railgate-replay [hidden] {
+    display: none;
+  }
+
+  .transport {
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .transport:disabled {
+    opacity: 0.45;
+  }
+
+  .timeline-step:hover,
+  .timeline-step[aria-current="step"] {
+    background: hsl(var(--secondary));
+  }
+
+  .timeline-step[aria-current="step"] {
+    box-shadow: inset 2px 0 hsl(var(--primary));
+    font-weight: 600;
+  }
+
+  .source::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .source[data-tone="fault"] {
+    color: hsl(var(--destructive));
+  }
+
+  .source[data-tone="success"] {
+    color: hsl(var(--primary));
+  }
+</style>
+
+<script>
+  class RailgateReplay extends HTMLElement {
+    private timer: number | undefined;
+    private events = Array.from(this.querySelectorAll<HTMLElement>("[data-event]"));
+    private steps = Array.from(this.querySelectorAll<HTMLButtonElement>("[data-step]"));
+    private play = this.querySelector<HTMLButtonElement>("[data-play]")!;
+    private previous = this.querySelector<HTMLButtonElement>("[data-previous]")!;
+    private next = this.querySelector<HTMLButtonElement>("[data-next]")!;
+    private current = 0;
+
+    connectedCallback() {
+      this.querySelector<HTMLElement>("[data-controls]")!.hidden = false;
+      this.querySelector<HTMLElement>("[data-timeline]")!.hidden = false;
+      this.play.onclick = () => {
+        if (this.timer !== undefined) {
+          this.pause();
+          return;
+        }
+        if (this.current === this.events.length - 1) this.select(0);
+        this.advance();
+      };
+      this.previous.onclick = () => this.navigate(this.current - 1);
+      this.next.onclick = () => this.navigate(this.current + 1);
+      this.steps.forEach((step, index) => {
+        step.onclick = () => this.navigate(index);
+      });
+      this.select(this.current, false);
+    }
+
+    disconnectedCallback() {
+      this.pause();
+    }
+
+    private select(index: number, announce = true) {
+      this.current = index;
+      this.events.forEach((event, position) => {
+        event.hidden = position !== index;
+        this.steps[position].setAttribute("aria-current", position === index ? "step" : "false");
+      });
+      this.previous.disabled = index === 0;
+      this.next.disabled = index === this.events.length - 1;
+      this.querySelector("[data-position]")!.textContent = `Event ${index + 1} of ${this.events.length}`;
+      if (announce) {
+        this.querySelector("[data-announcement]")!.textContent = this.steps[index].innerText.trim();
+      }
+    }
+
+    private navigate(index: number) {
+      this.pause();
+      this.select(index);
+    }
+
+    private pause() {
+      window.clearTimeout(this.timer);
+      this.timer = undefined;
+      this.play.textContent = "Play replay";
+    }
+
+    private advance() {
+      const nextEvent = this.events[this.current + 1];
+      if (!nextEvent) {
+        this.pause();
+        return;
+      }
+      const gap = Number(nextEvent.dataset.elapsed) - Number(this.events[this.current].dataset.elapsed);
+      this.play.textContent = "Pause replay";
+      this.timer = window.setTimeout(() => {
+        this.select(this.current + 1, false);
+        this.advance();
+      }, Math.max(600, Math.min(gap, 2600)));
+    }
+  }
+
+  customElements.define("railgate-replay", RailgateReplay);
+</script>

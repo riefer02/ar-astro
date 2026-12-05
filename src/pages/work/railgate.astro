@@ -1,0 +1,73 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import RailgateReplay from "../../components/RailgateReplay.astro";
+import replayImage from "../../assets/images/railgate-recovery-replay.png";
+import { organizationUrl, personId, railgatePostPath, railgateWorkPath, siteUrl } from "../../lib/site";
+import recording from "../../lib/railgate-replay.json";
+
+const headline = "Railgate fault recovery replay";
+const description =
+  "Replay real events from Railgate's local test stack. See a surviving Rust worker resume a checkpointed job, a retry recover from HTTP 503, and an approval hold a connector call.";
+const url = new URL(railgateWorkPath, siteUrl).href;
+const source = `https://github.com/riefer02/railgate/tree/${recording.commit}`;
+---
+
+<Layout
+  metaTags={{ title: `${headline} | Andrew Riefenstahl`, description, image: replayImage.src, url }}
+  structuredData={{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: headline,
+    description,
+    url,
+    author: { "@id": personId },
+    citation: source,
+  }}
+>
+  <article class="container mx-auto max-w-5xl px-4 py-12 md:py-16">
+    <a href="/#projects" class="text-sm font-medium text-primary">Back to selected work</a>
+    <header class="mt-6 border-b border-border pb-8">
+      <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{headline}</h1>
+      <p class="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+        One worker goes down in the middle of a job. A second worker takes over
+        from the checkpoint and finishes it. Step through what the workers,
+        database, and test upstream recorded.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a class="btn-grounded-primary" href="#worker-recovery">Replay the crash</a>
+        <a class="btn-grounded-outline" href={railgatePostPath}>Read the case study</a>
+      </div>
+    </header>
+
+    <nav class="mt-7 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium text-primary" aria-label="Replay scenarios">
+      {recording.scenarios.map(({ id, title }) => <a class="hover:underline" href={`#${id}`}>{title}</a>)}
+    </nav>
+    <p class="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+      These are events from a local run against synthetic records. The replays run
+      in your browser. Playback adjusts pauses for readability. Timestamps show
+      the recorded elapsed time from the start of each scenario.
+    </p>
+
+    <div class="mt-10 space-y-12">
+      {recording.scenarios.map((scenario) => <RailgateReplay {scenario} />)}
+    </div>
+
+    <footer class="mt-12 border-t border-border pt-7">
+      <h2 class="text-xl font-semibold">Source and test setup</h2>
+      <p class="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
+        The recording uses Railgate's gateway, two runtime replicas, Postgres,
+        and the repository's fault-injecting test upstream. The case study
+        explains which behavior this setup can demonstrate and what a business
+        deployment would still need.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-x-5 gap-y-3 font-medium text-primary">
+        <a class="hover:underline" href={source}>Source at {recording.commit.slice(0, 7)}</a>
+        <a class="hover:underline" href={`${source}/docs/chaos.md`}>Chaos test instructions</a>
+        <a class="hover:underline" href={`${railgateWorkPath}replay.json`} download="railgate-replay.json">Download replay data</a>
+      </div>
+      <a class="btn-grounded-outline mt-7" href={`${organizationUrl}services/ai-agent-integration/`}>
+        Discuss an integration
+      </a>
+    </footer>
+  </article>
+</Layout>
