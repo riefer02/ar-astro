@@ -83,7 +83,7 @@ Another example of stewardship is if something breaks in your presence, and it i
 
 What is stewardship? My definition is to care for the world around you—to care for the plants, the animals, the people, and the community.
 
-# In Conclusion
+## In Conclusion
 
 This is my first attempt to reflect on the life I'm trying to live and to transcribe it into text so that others may share a glimpse into my mindset. Trust me, there will be plenty more philosophies as I start to practice the delicate art of revealing my mind.
 

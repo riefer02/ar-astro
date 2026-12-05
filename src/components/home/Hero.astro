@@ -1,11 +1,10 @@
 ---
-import { jobTitle } from "../../lib/site";
+import { jobTitle, mcpCaseStudyPath, name, organizationUrl } from "../../lib/site";
 
-const consoleRows = [
-  { key: "role", value: "Senior Software Engineer & AI Specialist" },
-  { key: "focus", value: "AI agents · full-stack" },
-  { key: "status", value: "Systems online", dot: true },
-  { key: "stack", value: "TypeScript · Python · Rust · Go · Java" },
+const workLinks = [
+  { title: "Multi-tenant platform at Fetch.ai / Flockx", href: `${organizationUrl}work/#flockx` },
+  { title: "Read-only MCP servers", href: mcpCaseStudyPath },
+  { title: "Railgate, a Rust gateway and agent runtime", href: "https://github.com/riefer02/railgate" },
 ];
 ---
 
@@ -17,55 +16,40 @@ const consoleRows = [
       <p
         class="font-mono text-xs uppercase tracking-widest text-muted-foreground"
       >
-        {jobTitle}
+        {jobTitle} · Full-stack & platform
       </p>
       <h1
         class="mt-5 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
       >
-        <span class="sr-only">Andrew Riefenstahl — {jobTitle} — </span>
-        Forging the Future of{" "}
-        <span class="text-glint">Digital Intelligence</span>
+        <span class="text-glint">{name}</span>
       </h1>
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-        I&apos;m <strong class="font-semibold text-foreground"
-          >Andrew Riefenstahl</strong
-        >, senior software engineer and AI specialist. I build resilient systems
-        and write about where AI and humanity meet.
+        I build and operate full-stack products, backend platforms, and AI agent
+        systems in Python and TypeScript. My work spans interfaces, APIs and data
+        pipelines, and the infrastructure that keeps them running.
       </p>
       <div class="mt-8 flex flex-wrap items-center gap-3">
         <a href="#projects" class="btn-grounded-primary">Explore work</a>
-        <a href="/posts/" class="btn-grounded-outline">Read writing</a>
+        <a href={`${organizationUrl}services/`} class="btn-grounded-outline">Consulting services</a>
       </div>
     </div>
 
     <div class="lg:col-span-5">
       <div class="grounded-panel rounded-lg">
         <div class="flex items-center gap-3 border-b border-border px-4 py-3">
-          <span class="flex gap-1.5">
-            <span class="h-2.5 w-2.5 rounded-full bg-border"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-border"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-border"></span>
-          </span>
-          <span class="font-mono text-xs text-muted-foreground">~/andrew</span>
+          <h2 class="font-mono text-xs uppercase tracking-widest text-muted-foreground">Engineering highlights</h2>
         </div>
-        <dl class="divide-y divide-border font-mono text-sm">
+        <ul class="divide-y divide-border text-sm">
           {
-            consoleRows.map((row) => (
-              <div class="flex gap-4 px-4 py-3">
-                <dt class="w-16 shrink-0 text-muted-foreground">{row.key}</dt>
-                <dd class="min-w-0 text-foreground">
-                  {row.dot && (
-                    <span
-                      class="mr-2 inline-block h-2 w-2 rounded-full bg-primary align-middle"
-                      aria-hidden="true"
-                    />
-                  )}
-                  {row.value}
-                </dd>
-              </div>
+            workLinks.map(({ title, href }) => (
+              <li>
+                <a href={href} class="block px-4 py-3 font-medium text-primary transition-colors hover:bg-secondary/50 hover:text-foreground">
+                  {title}
+                </a>
+              </li>
             ))
           }
-        </dl>
+        </ul>
       </div>
     </div>
   </div>

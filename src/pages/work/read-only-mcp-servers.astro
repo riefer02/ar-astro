@@ -1,0 +1,88 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { mcpCaseStudyPath, organizationUrl, personId, siteUrl } from "../../lib/site";
+
+const headline = "Designing read-only MCP servers for databases and logs";
+const description =
+  "How Andrew Riefenstahl uses database permissions, read-only transactions, and bounded queries to give AI assistants access to PostgreSQL, MySQL, and Mezmo logs.";
+const url = new URL(mcpCaseStudyPath, siteUrl).href;
+const repositories = [
+  { name: "PostgreSQL reader", url: "https://github.com/riefer02/mcp-pg-db-reader" },
+  { name: "MySQL reader", url: "https://github.com/riefer02/mysql-db-reader" },
+  { name: "Mezmo log reader", url: "https://github.com/riefer02/mezmo-logs-mcp" },
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline,
+  description,
+  url,
+  mainEntityOfPage: url,
+  author: { "@id": personId },
+  citation: repositories.map(({ url }) => url),
+};
+---
+
+<Layout metaTags={{ title: `${headline} | Andrew Riefenstahl`, description, url, type: "article" }} structuredData={structuredData}>
+  <article class="container mx-auto max-w-3xl px-4 py-12 md:py-16">
+    <a href="/#projects" class="text-sm font-medium text-primary">Back to selected work</a>
+    <header class="mt-7 border-b border-border pb-8">
+      <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{headline}</h1>
+      <p class="mt-4 text-sm text-muted-foreground">Andrew Riefenstahl</p>
+      <p class="mt-5 text-lg leading-relaxed text-muted-foreground">
+        An assistant investigating a support issue may need a few records and
+        the logs around an error. The Model Context Protocol (MCP) gives it tools
+        to retrieve that evidence. The server and database define which data it
+        can read, how long it can look, and how much it can bring back.
+      </p>
+    </header>
+
+    <div class="prose mt-8 max-w-none dark:prose-invert">
+      <h2>Enforce read-only access at the database</h2>
+      <p>
+        The PostgreSQL reader exposes schema inspection and query tools.
+        It parses statements, scopes inspection to allowed schemas,
+        and opens a read-only database transaction for queries. The
+        MySQL reader also uses read-only transactions and calls for a
+        database account with SELECT-only grants. Those grants define
+        what the account can access, even when the assistant generates
+        its own query.
+      </p>
+
+      <h2>Budget for retrieval as well as writes</h2>
+      <p>
+        Read-only workloads still use database time and can return more data
+        than a model can use. The PostgreSQL reader combines statement timeouts,
+        row caps, and per-process tool-call limits. Its responses mark when
+        results were truncated. The MySQL reader puts bounds on request time,
+        rows, and queued connections. These controls let callers narrow a
+        query when they need more evidence.
+      </p>
+
+      <h2>Make narrow searches the easiest path</h2>
+      <p>
+        Log retrieval has a different cost model. The Mezmo reader defaults to
+        ten records from the last six hours. A small first read lets the
+        caller identify relevant apps and fields before narrowing by app,
+        severity, or time window. The same workflow helps with quota limits
+        and makes the returned evidence easier to review.
+      </p>
+
+      <h2>Source code</h2>
+      <ul>
+        {repositories.map(({ name, url }) => <li><a href={url}>{name}</a></li>)}
+      </ul>
+      <p>
+        For an implementation that also handles approvals for actions,
+        see <a href="https://github.com/riefer02/railgate">Railgate</a>, a
+        Rust reference gateway and durable agent runtime.
+      </p>
+    </div>
+
+    <div class="mt-9 border-t border-border pt-7">
+      <a href={`${organizationUrl}services/ai-agent-integration/`} class="btn-grounded-primary">
+        AI agent integration consulting
+      </a>
+    </div>
+  </article>
+</Layout>

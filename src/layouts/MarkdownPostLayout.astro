@@ -10,6 +10,7 @@ import RelatedPosts from "../components/RelatedPosts.astro";
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { formatDate, getReadingTime } from "../lib/format";
+import { personId } from "../lib/site";
 
 interface Props {
   frontmatter: CollectionEntry<"posts">["data"];
@@ -30,13 +31,12 @@ const publishedIso = new Date(frontmatter.pubDate).toISOString();
 const metaTags = {
   title: frontmatter.title,
   description: frontmatter.description,
-  image: frontmatter.image?.url?.src || frontmatter.image,
+  image: new URL(frontmatter.image.url.src, siteUrl).href,
   url: fullUrl,
   type: "article" as const,
   article: {
     publishedTime: publishedIso,
-    modifiedTime: publishedIso,
-    author: frontmatter.author,
+    author: new URL("/", siteUrl).href,
     tags: frontmatter.tags || [],
   },
 };
@@ -48,18 +48,14 @@ const articleStructuredData = {
   description: frontmatter.description,
   image: [metaTags.image],
   datePublished: publishedIso,
-  dateModified: publishedIso,
   author: {
     "@type": "Person",
+    ...(frontmatter.author === "Andrew Riefenstahl" ? { "@id": personId } : {}),
     name: frontmatter.author,
   },
   mainEntityOfPage: fullUrl,
   keywords: (frontmatter.tags || []).join(", "),
-  publisher: {
-    "@type": "Person",
-    name: "Andrew Riefenstahl",
-    url: "https://andrewriefenstahl.com",
-  },
+  publisher: { "@id": personId },
 };
 ---
 

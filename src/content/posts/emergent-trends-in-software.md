@@ -18,8 +18,6 @@ tags:
   ]
 ---
 
-# Emergent Trends in Software
-
 The AI rush is here, but is it really as great as people make it out to be? I recently saw a meme that made me laugh. It depicted a startup founder suggesting, "Let's go ahead and add a half-stupid AI to help our users." Someone replied, "Oh, that's a great idea," and now it feels like every piece of technology is incorporating some sort of chat application.
 
 Personally, I'm not interested in having a long conversation with an AI. Generally, I find myself refining my prompts and feeding it more and more context, which hardly feels like a conversation at this point. I am more interested in creating custom agents that perform micro-tasks and, when chained together, perform larger orchestrations that can serve a purpose for communities.
