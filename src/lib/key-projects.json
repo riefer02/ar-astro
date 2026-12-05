@@ -3,9 +3,9 @@
   {
    "name": "Fetch.ai / Flockx",
    "subheader": "AI Agent Workflow Platform",
-   "url": "https://agents.flockx.io",
-   "year": "Since 2022",
-   "description": "Senior backend engineer and full-stack developer for Flockx.io's AI agent workflow platform built with Next.js. Architected LangGraph-based agent orchestration with RAG-powered chat over WebSocket, plus API routes, authentication systems, and data transformation pipelines while managing AWS S3, Cloudinary, and Redis. Implemented performance optimizations, database migrations, ElasticSearch integration, and third-party services like Intercom and Slack.",
+   "url": "https://riefproductions.com/work/#flockx",
+   "year": "2022–2026",
+   "description": "As Senior Software Engineer at Fetch.ai / Flockx, I built a multi-tenant FastAPI backend for two client teams, generated TypeScript SDKs for web and mobile, and shipped LangGraph agents with retrieval, persistent memory, and WebSocket streaming.",
    "technologies": [
     "LangGraph",
     "LangChain",
@@ -111,17 +111,16 @@
   {
    "name": "MCP Server Suite",
    "subheader": "Open-Source AI Tooling",
-   "url": "https://github.com/riefer02",
+   "url": "/work/read-only-mcp-servers/",
    "year": "Since 2025",
-   "description": "A family of safety-first MCP servers that give AI assistants governed, read-only access to real systems: PostgreSQL (mcp-pg-db-reader), MySQL (mysql-db-reader), and Mezmo log retrieval (mezmo-logs-mcp), plus work on godot-mcp for AI-assisted game development. Built around the idea that AI tooling should be auditable, quota-conscious, and hard to misuse.",
+   "description": "Open-source Model Context Protocol servers for read-only PostgreSQL and MySQL access and for Mezmo log retrieval. The servers bound the amount of work a tool call can do through workload-specific limits.",
    "technologies": [
     "MCP",
     "Python",
     "TypeScript",
     "PostgreSQL",
     "MySQL",
-    "Docker",
-    "Godot"
+    "Docker"
    ]
   },
   {
@@ -183,11 +182,11 @@
    ]
   },
   {
-   "name": "api-gateway",
-   "subheader": "Rust API Gateway",
-   "url": "https://github.com/riefer02/api-gateway",
+   "name": "Railgate",
+   "subheader": "Rust HTTP/MCP Gateway & Durable Agent Runtime",
+   "url": "https://github.com/riefer02/railgate",
    "year": "2026",
-   "description": "An HTTP API gateway in Rust: authenticates API keys, resolves routes from Postgres, enforces per-route scopes and per-tenant limits, and proxies to allowlisted upstreams with streaming bodies and strict header hygiene. About 9k lines with 130 tests, one binary, a distroless image with no shell, and a measured +0.32 ms p50 overhead at 78k req/s. Tracing and metrics built in. Written to be cloned and adapted rather than admired.",
+   "description": "An open-source Rust reference implementation with two independently deployable services. The gateway handles HTTP and MCP traffic with scoped access, limits, and audit records. The runtime handles checkpointed jobs, retries, and approvals tied to individual actions.",
    "technologies": [
     "Rust",
     "axum",

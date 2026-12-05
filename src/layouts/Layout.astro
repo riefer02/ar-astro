@@ -3,7 +3,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Favicon from "../components/Favicon.astro";
 import { socials } from "../lib/socials";
-import { jobTitle } from "../lib/site";
+import { description, jobTitle, name, organizationId, organizationUrl, personId, siteUrl } from "../lib/site";
 import ogImage from "../assets/ar-ogimage-optimized.jpg";
 import "../styles/globals.css";
 interface Props {
@@ -22,12 +22,13 @@ interface Props {
     };
   };
   structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+  noindex?: boolean;
 }
 
-const { metaTags, structuredData } = Astro.props;
+const { metaTags, structuredData, noindex = false } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL("https://andrewriefenstahl.com");
-const canonicalUrl = new URL(metaTags.url, siteUrl);
+const siteBase = Astro.site ?? new URL(siteUrl);
+const canonicalUrl = new URL(metaTags.url, siteBase);
 const canonicalPath =
   canonicalUrl.pathname === "/"
     ? canonicalUrl.pathname
@@ -36,32 +37,47 @@ canonicalUrl.pathname = canonicalPath;
 const canonicalUrlString = canonicalUrl.toString();
 const socialImageUrl = new URL(
   metaTags.image || ogImage.src,
-  siteUrl,
+  siteBase,
 ).toString();
 
 const personStructuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Andrew Riefenstahl",
+  "@id": personId,
+  name,
   jobTitle,
-  url: "https://andrewriefenstahl.com",
+  url: siteUrl,
+  description,
+  worksFor: {
+    "@type": "Organization",
+    "@id": organizationId,
+    name: "Rief Productions LLC",
+    url: organizationUrl,
+  },
   sameAs: socials
     .filter((s) => !s.url.startsWith("mailto"))
     .map((s) => s.url),
   knowsAbout: [
-    "Web Development",
-    "Artificial Intelligence",
-    "MCP Server Development",
-    "HIPAA Compliance",
-    "Security Engineering",
-    "Full Stack Development",
+    "Full-stack software engineering",
+    "Backend platforms",
+    "Python",
+    "TypeScript",
+    "Cloud infrastructure",
+    "Model Context Protocol",
+    "AI agent orchestration",
   ],
-  description:
-    "Senior software engineer and AI specialist building resilient systems and writing about where AI and humanity meet.",
 };
 
 const structuredDataItems = [
   personStructuredData,
+  ...(canonicalPath === "/" ? [{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}#website`,
+    name,
+    url: siteUrl,
+    publisher: { "@id": personId },
+  }] : []),
   ...(structuredData
     ? Array.isArray(structuredData)
       ? structuredData
@@ -89,11 +105,8 @@ const structuredDataItems = [
     </script>
     <title>{metaTags.title}</title>
     <meta name="description" content={metaTags.description} />
-    <meta name="author" content="Andrew Riefenstahl" />
-    <meta
-      name="keywords"
-      content="Andrew Riefenstahl, web developer, AI specialist, MCP server, HIPAA compliance, full stack development, React, Astro, thought leadership"
-    />
+    <meta name="author" content={name} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={metaTags.title} />
     <meta property="og:description" content={metaTags.description} />
     <meta property="og:image" content={socialImageUrl} />
@@ -108,7 +121,7 @@ const structuredDataItems = [
     <meta name="twitter:title" content={metaTags.title} />
     <meta name="twitter:description" content={metaTags.description} />
     <meta name="twitter:image" content={socialImageUrl} />
-    <link rel="canonical" href={canonicalUrlString} />
+    {!noindex && <link rel="canonical" href={canonicalUrlString} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link
       rel="alternate"
@@ -146,8 +159,9 @@ const structuredDataItems = [
 
     <!-- JSON-LD Structured Data -->
     <script
+      is:inline
       type="application/ld+json"
-      set:html={JSON.stringify(structuredDataItems)}
+      set:html={JSON.stringify(structuredDataItems).replace(/</g, "\\u003c")}
     />
   </head>
   <body class="bg-background text-foreground">
