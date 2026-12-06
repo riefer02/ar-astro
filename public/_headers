@@ -1,8 +1,6 @@
-/*
-  Netlify response headers for the agent-readable surface.
-  Astro static output cannot set headers from an endpoint, so the tokens,
-  cache policy, and Markdown content type are declared here instead.
-*/
+# Netlify response headers for the agent-readable surface.
+# Astro static output cannot set headers from an endpoint, so the tokens,
+# cache policy, and Markdown content type are declared here instead.
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
