@@ -45,3 +45,59 @@ Rules:
 - Adding a new hand-written work page means adding a `.md` mirror in `src/lib/agent-docs/` and an endpoint next to the page.
 - Do not add `noindex`, paywalls, or bot-specific blocks. Every page is public on purpose so agent traffic stays real.
 - The `Copy for AI` component (`src/components/CopyForAI.astro`) is the human-to-agent bridge. Point it at the page's `.md` twin.
+
+## Publishing a post (no surprises)
+
+`pnpm build` fails loudly if any of this is wrong, which is the point. Nothing
+here is silent.
+
+1. **Add `src/content/posts/<date>-<slug>.md`.** Required frontmatter, all
+   validated by `src/content/config.ts`: `title`, `pubDate`, `description`,
+   `author`, `image.url`, `image.alt`, `tags`. A missing `tags` array fails the
+   build rather than quietly dropping the post from search.
+2. **Run `pnpm check:aeo`.** This is what Netlify runs, so if it passes locally
+   the deploy will pass.
+3. **You do not need to touch `llms.txt`.** It sizes itself: it adds posts until
+   the whole document reaches ~4,600 tokens, then stops and reports how many it
+   left out. A long title and description cannot blow the budget. Everything not
+   listed is still in the sitemap, the RSS feed, and its own `.md` twin.
+4. **Every post gets a `/posts/<slug>.md` twin automatically.** No action needed.
+
+### The two hand-maintained mirrors
+
+`src/lib/agent-docs/resume.md` and `hire.md` are written by hand, not generated.
+That is deliberate, and it is also the only place drift can start.
+
+- **Changing the rate or project floor:** edit `RATE_FLOOR_USD` /
+  `PROJECT_FLOOR_USD` in `src/lib/hire.ts`. The page and the schema follow
+  automatically. Then update `hire.md` and `resume.md` by hand. `check:aeo`
+  **fails the build** if either file still quotes the old number, so a mismatch
+  cannot reach production.
+- **Changing the wording of the terms** (engagement shapes, location policy) is
+  not machine-checked. If you edit `/hire/`, edit `hire.md` in the same commit.
+  The check guards numbers, not prose.
+
+### The MCP server lags by design
+
+`~/Code/portfolio-mcp` carries a committed snapshot of this site at
+`data/portfolio.json`. New posts and edited documents do **not** appear in the
+MCP server until you rebuild it:
+
+```bash
+cd ~/Code/portfolio-mcp && npm run build:data && npm run smoke && git push
+```
+
+The site is never wrong about itself; only the MCP snapshot goes stale. If a
+post must appear in the MCP server, do this step.
+
+### Growth ceilings worth knowing
+
+| File | Grows with | Soft limit | What happens |
+|---|---|---|---|
+| `llms.txt` | posts, until the budget fills | 5,000 tokens | self-caps at ~4,600; never grows again |
+| `llms-full.txt` | every post, forever | 90,000 (warn), 120,000 (warn louder) | still serves; agents just have to chunk it |
+| `resume.md` | your edits | 2,500 (warn) | hand-maintained |
+
+At roughly 1,700 tokens per post, `llms-full.txt` reaches its first warning
+around 25 more posts. That is not a failure, just the point where the single
+file stops being a reasonable one-shot read.

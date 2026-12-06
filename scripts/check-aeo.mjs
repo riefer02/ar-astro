@@ -52,8 +52,15 @@ if (!index) {
   fail("llms.txt is missing from dist");
 } else {
   const tokens = tokenEstimate(index);
-  stats.push(["llms.txt", tokens, "tokens", tokens > 5000 ? "over the 5k index budget" : "ok"]);
+  const headroom = 5000 - tokens;
+  stats.push([
+    "llms.txt",
+    tokens,
+    "tokens",
+    headroom < 0 ? "OVER the 5k index budget" : `ok, ${headroom} headroom`,
+  ]);
   if (tokens > 5000) fail(`llms.txt is ${tokens} tokens, over the 5000 token index budget`);
+  else if (tokens > 4700) warn(`llms.txt is ${tokens} tokens and only ${headroom} under budget`);
   if (!/^# /m.test(index)) fail("llms.txt has no H1");
   if (!/^> /m.test(index)) fail("llms.txt has no one-line summary block");
 
@@ -73,6 +80,34 @@ if (!index) {
   }
 }
 
+// --- published rate is one number -----------------------------------------
+// The floor lives in src/lib/hire.ts and is quoted in the page, hire.md,
+// resume.md, and llms.txt. Changing it in one place and not the others is the
+// most likely way this site goes quietly wrong, so the copies are checked.
+const hireSource = readFileSync(join(root, "src", "lib", "hire.ts"), "utf8");
+const rateMatch = hireSource.match(/RATE_FLOOR_USD\s*=\s*(\d+)/);
+const projectMatch = hireSource.match(/PROJECT_FLOOR_USD\s*=\s*(\d+)/);
+
+if (!rateMatch || !projectMatch) {
+  fail("could not read RATE_FLOOR_USD / PROJECT_FLOOR_USD from src/lib/hire.ts");
+} else {
+  const rate = Number(rateMatch[1]);
+  const projectFloor = Number(projectMatch[1]).toLocaleString("en-US");
+  const quoted = [
+    ["hire.md", readDist("hire.md"), `$${rate}`],
+    ["resume.md", readDist("resume.md"), `$${rate}`],
+    ["llms.txt", index, `$${rate}`],
+    ["hire.md fixed scope", readDist("hire.md"), `$${projectFloor}`],
+  ];
+  for (const [label, content, expected] of quoted) {
+    if (!content) continue;
+    if (!content.includes(expected)) {
+      fail(`${label} does not quote ${expected}; update it to match src/lib/hire.ts`);
+    }
+  }
+  stats.push(["rate floor", rate, "USD/hr", "checked in 3 files"]);
+}
+
 // --- llms-full.txt --------------------------------------------------------
 const full = readDist("llms-full.txt");
 if (!full) {
@@ -81,6 +116,7 @@ if (!full) {
   const tokens = tokenEstimate(full);
   stats.push(["llms-full.txt", tokens, "tokens", tokens > 120000 ? "large for a single context" : "ok"]);
   if (tokens > 120000) warn(`llms-full.txt is ${tokens} tokens; most agents will need to chunk it`);
+  else if (tokens > 90000) warn(`llms-full.txt is ${tokens} tokens and growing with every post; consider a size note`);
 }
 
 // --- Markdown twins for posts --------------------------------------------
