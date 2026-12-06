@@ -63,13 +63,11 @@ export const GET: APIRoute = async () => {
   const body = [...source, ...documents].join("\n");
   const tokens = estimateTokens(body);
 
+  // The count goes in the body, not a header: static hosting drops the headers
+  // this endpoint declares, and a hardcoded one would go stale.
   const header = `<!-- token estimate: ${tokens} -->\n`;
 
   return new Response(header + body, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "X-Token-Estimate": String(tokens),
-      "Cache-Control": "public, max-age=3600",
-    },
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 };

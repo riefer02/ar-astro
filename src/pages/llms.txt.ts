@@ -118,14 +118,12 @@ export const GET: APIRoute = async () => {
       : [];
 
   const body = [...head, ...writingHeading, ...listed, ...note, ...tail].join("\n");
-  const tokens = estimateTokens(body);
 
+  // Response headers declared here are discarded by static hosting. Content-Type,
+  // caching, and X-Robots-Tag for this route live in public/_headers instead.
+  // The token count is not emitted as a header for that reason: a hardcoded
+  // value there would go stale the moment a post is added.
   return new Response(body, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "X-Token-Estimate": String(tokens),
-      "X-Robots-Tag": "all",
-      "Cache-Control": "public, max-age=3600",
-    },
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 };
