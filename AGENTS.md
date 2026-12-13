@@ -4,6 +4,8 @@ Local agent guidance for this repository.
 
 ## Commands
 
+Use `pnpm`, never npm or yarn — the lockfile is `pnpm-lock.yaml`.
+
 ```bash
 pnpm dev            # Dev server at localhost:4321
 pnpm build          # Production build to ./dist/ (also builds the Pagefind index)
@@ -32,7 +34,8 @@ Riefenstahl's portfolio and blog at andrewriefenstahl.com.
 Astro components (`.astro`) render static HTML at build time. React components
 (`.tsx`) become interactive islands via `client:load`. Page shells, layouts and
 content-heavy blocks are Astro; interactive UI (navigation, toasts, share
-button, search) is React.
+button, search) is React. Prefer Astro and only reach for a React island when
+the block genuinely needs interactivity.
 
 ### Routing
 
@@ -71,9 +74,11 @@ When drafting blog posts from user-provided notes, dictation, transcripts, or "s
 
 ## Blog Publishing Workflow
 
-- Posts live in `src/content/posts/*.md`.
+- Posts live in `src/content/posts/*.md`, named `YYYY-MM-DD-short-slug.md` so
+  the directory sorts chronologically. Lowercase, hyphens, no spaces.
 - Required frontmatter is validated in `src/content/config.ts`.
-- Post images live in `src/assets/images/`.
+- Post images live in `src/assets/images/`, are optimised by Sharp at build
+  time, and always need real `alt` text — it is SEO signal, not decoration.
 - Use `pnpm generate:blog-image -- <path-to-post.md>` as the default workflow for blog art generation.
 - The blog image generator builds its prompt from post metadata and body context, follows the site's forest palette, and subtly hides a Shih Tzu as an easter egg when appropriate.
 - Use `--scene "<description>"` to inject specific scene direction into the prompt (e.g., `pnpm generate:blog-image -- <path-to-post.md> --scene "A floating Buddha statue hidden in a fading sunset overlooking a man navigating a labyrinth of cardboard boxes."`).
@@ -110,7 +115,8 @@ Rules:
 `pnpm build` fails loudly if any of this is wrong, which is the point. Nothing
 here is silent.
 
-1. **Add `src/content/posts/<date>-<slug>.md`.** Required frontmatter, all
+1. **Add `src/content/posts/YYYY-MM-DD-<slug>.md`** (date first, so the
+   directory sorts chronologically). Required frontmatter, all
    validated by `src/content/config.ts`: `title`, `pubDate`, `description`,
    `author`, `image.url`, `image.alt`, `tags`. A missing `tags` array fails the
    build rather than quietly dropping the post from search.
