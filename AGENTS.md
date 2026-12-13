@@ -2,6 +2,64 @@
 
 Local agent guidance for this repository.
 
+## Commands
+
+```bash
+pnpm dev            # Dev server at localhost:4321
+pnpm build          # Production build to ./dist/ (also builds the Pagefind index)
+pnpm preview        # Preview the production build locally
+pnpm test           # Vitest unit tests for the src/lib helpers
+pnpm check          # astro check: types across .astro and .ts files
+pnpm verify         # Tests + typecheck + agent-readiness check; the gate Netlify runs
+pnpm generate:blog-image -- <path-to-post.md>   # Default blog art generator
+pnpm generate:og -- <path-to-post.md>           # Legacy local OG card generator
+pnpm generate:og:site                           # Regenerate the site-wide OG image
+```
+
+Vitest covers the pure helpers in `src/lib` (`agent-text.ts`, `format.ts`), and
+tests sit next to the code as `*.test.ts`. TypeScript is pinned to 6.x because
+`astro check` needs the programmatic compiler API that TypeScript 7 does not
+expose yet — bump the pin only when `@astrojs/check` supports it. There is no
+linter; Prettier with `prettier-plugin-tailwindcss` handles formatting.
+
+## Architecture
+
+**Astro 6 static site** with React islands, deployed to Netlify: Andrew
+Riefenstahl's portfolio and blog at andrewriefenstahl.com.
+
+### Rendering model
+
+Astro components (`.astro`) render static HTML at build time. React components
+(`.tsx`) become interactive islands via `client:load`. Page shells, layouts and
+content-heavy blocks are Astro; interactive UI (navigation, toasts, share
+button, search) is React.
+
+### Routing
+
+File-based in `src/pages/`:
+
+- `index.astro` — homepage
+- `posts/[...page].astro` — paginated blog listing (6 per page, `getStaticPaths`)
+- `posts/[...slug].astro` — individual posts from the content collection
+- `work/`, `hire/`, `games/dragon-quest.astro` — static pages, each with a `.md`
+  twin where the AEO table below lists one
+
+### Content system
+
+Posts live in `src/content/posts/*.md`; frontmatter is validated by the Zod
+schema in `src/content/config.ts`. Required: `title`, `pubDate` (Date),
+`description`, `author`, `image` (object with `url` via Astro's `image()` helper
+and `alt`), and `tags`. Homepage data is static, in
+`src/lib/key-projects.json` and `src/lib/professional-skills.json`.
+
+### Styling
+
+Tailwind CSS with the **Stone** palette as the primary design language, and
+shadcn/ui (New York variant) under `src/components/ui/`. The `cn()` helper in
+`src/lib/utils.ts` merges classes. Dark mode is configured (class-based in
+`tailwind.config.mjs`) but not actively used. Design tokens are CSS custom
+properties in `src/styles/globals.css`.
+
 ## Blog Drafting
 
 When drafting blog posts from user-provided notes, dictation, transcripts, or "stream of thought" content:
