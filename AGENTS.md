@@ -41,6 +41,7 @@ This site is optimized for AI agents and coding assistants as well as people. Ke
 Rules:
 
 - `pnpm check:aeo` builds and verifies the layer: robots policy, index budget, Markdown twins, working links, and page weight. Run it before shipping a post.
+- `pnpm verify` is the full gate: unit tests, `astro check` for types, then `check:aeo`. This is what Netlify runs.
 - Titles, dates, and claims come from `~/Code/job-hunt/profile/canonical-facts.md`. Never add a capability to `resume.md` or `llms.txt` that is not in the canonical facts.
 - Adding a new hand-written work page means adding a `.md` mirror in `src/lib/agent-docs/` and an endpoint next to the page.
 - Do not add `noindex`, paywalls, or bot-specific blocks. Every page is public on purpose so agent traffic stays real.
@@ -55,8 +56,8 @@ here is silent.
    validated by `src/content/config.ts`: `title`, `pubDate`, `description`,
    `author`, `image.url`, `image.alt`, `tags`. A missing `tags` array fails the
    build rather than quietly dropping the post from search.
-2. **Run `pnpm check:aeo`.** This is what Netlify runs, so if it passes locally
-   the deploy will pass.
+2. **Run `pnpm verify`.** Tests plus the agent-readiness check; this is what
+   Netlify runs, so if it passes locally the deploy will pass.
 3. **You do not need to touch `llms.txt`.** It sizes itself: it adds posts until
    the whole document reaches ~4,600 tokens, then stops and reports how many it
    left out. A long title and description cannot blow the budget. Everything not

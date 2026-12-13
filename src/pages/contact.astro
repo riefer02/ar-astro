@@ -2,13 +2,15 @@
 import { Linkedin, Github, Twitter, Mail, Briefcase, ArrowUpRight } from "lucide-react";
 import Layout from "../layouts/Layout.astro";
 import { socials, email } from "../lib/socials";
-import { organizationUrl, personId } from "../lib/site";
+import { organizationUrl, personId, siteUrl } from "../lib/site";
+
+const pageUrl = new URL("/contact/", siteUrl).href;
 
 const metaTags = {
   title: "Contact — Andrew Riefenstahl",
   description:
     "Contact Andrew Riefenstahl about senior software engineering roles, full-stack and platform work, or consulting through Rief Productions.",
-  url: "https://andrewriefenstahl.com/contact/",
+  url: pageUrl,
   twitterHandle: "@riefer02",
 };
 
@@ -16,13 +18,13 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
   name: "Contact Andrew Riefenstahl",
-  url: "https://andrewriefenstahl.com/contact/",
+  url: pageUrl,
   mainEntity: {
     "@type": "Person",
     "@id": personId,
     name: "Andrew Riefenstahl",
     email,
-    url: "https://andrewriefenstahl.com",
+    url: siteUrl,
   },
 };
 

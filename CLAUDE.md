@@ -8,12 +8,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 pnpm dev          # Dev server at localhost:4321
 pnpm build        # Production build to ./dist/ (also builds Pagefind search index)
 pnpm preview      # Preview production build locally
+pnpm test         # Vitest unit tests for src/lib text helpers
+pnpm check        # astro check: types across .astro and .ts files
+pnpm verify       # Tests + typecheck + agent-readiness check; the gate Netlify runs
 pnpm generate:blog-image -- <path-to-post.md>  # Default blog image generator from post metadata and body context
 pnpm generate:og -- <path-to-post.md>  # Legacy local OG card generator
 pnpm generate:og:site                  # Regenerate the default site-wide OG image
 ```
 
-No test runner or linter is configured. Prettier with `prettier-plugin-tailwindcss` handles formatting.
+Vitest covers the pure helpers in `src/lib` (`agent-text.ts`, `format.ts`). Tests sit next to the code as `*.test.ts`. `astro check` typechecks the whole site and is part of `verify`. TypeScript is pinned to 6.x because `astro check` needs the programmatic compiler API that TypeScript 7 does not expose yet; bump the pin only when `@astrojs/check` supports it. There is still no linter. Prettier with `prettier-plugin-tailwindcss` handles formatting.
 
 ## Architecture
 

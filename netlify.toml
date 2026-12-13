@@ -1,8 +1,9 @@
 [build]
   publish = "dist"
-  # The agent-readiness gate runs inside the build, so a broken llms.txt or a
-# missing Markdown twin fails the deploy instead of shipping silently.
-command = "pnpm run check:aeo"
+  # Unit tests and the agent-readiness gate both run inside the build, so a
+  # regression in the text helpers, a broken llms.txt, or a missing Markdown
+  # twin fails the deploy instead of shipping silently.
+command = "pnpm run verify"
 
 [build.environment]
   NODE_VERSION = "22.12.0"

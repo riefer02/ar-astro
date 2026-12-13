@@ -8,10 +8,14 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "astro check",
     "generate:blog-image": "node scripts/generate-blog-image.js",
     "generate:og": "node scripts/generate-og-image.js",
     "generate:og:site": "node scripts/generate-og-image.js --site",
-    "check:aeo": "astro build && node scripts/check-aeo.mjs"
+    "check:aeo": "astro build && node scripts/check-aeo.mjs",
+    "verify": "vitest run && astro check && pnpm run check:aeo"
   },
   "dependencies": {
     "@astrojs/react": "^5.0.4",
@@ -42,8 +46,11 @@
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "prettier": "^3.2.5",
     "prettier-plugin-astro": "^0.13.0",
-    "prettier-plugin-tailwindcss": "^0.5.11"
+    "prettier-plugin-tailwindcss": "^0.5.11",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }

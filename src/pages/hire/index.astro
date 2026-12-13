@@ -9,9 +9,6 @@ const description =
   "Andrew Riefenstahl is available for contract work, fixed-scope projects, and senior remote roles. Senior software engineer for agent systems, MCP servers, backend platforms, and the infrastructure they run on. Based in South Austin, Texas.";
 const url = new URL("/hire/", siteUrl).href;
 
-const RATE_FLOOR = RATE_FLOOR_USD;
-const PROJECT_FLOOR = PROJECT_FLOOR_USD;
-
 const engagements = [
   {
     name: "Contract",
@@ -34,8 +31,8 @@ const engagements = [
 ];
 
 const terms = [
-  { label: "Rate", value: `From $${RATE_FLOOR} per hour` },
-  { label: "Fixed scope", value: `From $${PROJECT_FLOOR.toLocaleString("en-US")} per project` },
+  { label: "Rate", value: `From $${RATE_FLOOR_USD} per hour` },
+  { label: "Fixed scope", value: `From $${PROJECT_FLOOR_USD.toLocaleString("en-US")} per project` },
   { label: "Commitment", value: "15 to 30 billable hours a week" },
   { label: "Timezone", value: "US Central (America/Chicago), UTC-6 in winter and UTC-5 in summer. Plenty of overlap with US and EU mornings." },
   { label: "Start", value: "Within two weeks of an agreed scope" },
