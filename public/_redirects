@@ -3,3 +3,7 @@
 /services  https://riefproductions.com/  301
 /services/  https://riefproductions.com/  301
 /games/dragon-quest  /games/dragon-quest/  301
+
+# Netlify serves the built home page from index.html, but the file path also
+# answers 200 on its own: a second copy of the home page for crawlers.
+/index.html  /  301
