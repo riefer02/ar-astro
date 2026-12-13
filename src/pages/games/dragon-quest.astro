@@ -1,17 +1,18 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { DragonGame } from "../../components/games/DragonGame";
+import { siteUrl } from "../../lib/site";
 
 const metaTags = {
   title: "Dragon Quest | Andrew Riefenstahl",
   description:
     "A hidden dragon-themed micro-quest tucked inside the site footer. Explore, fight, and uncover the ancient gate.",
-  url: "https://andrewriefenstahl.com/games/dragon-quest/",
+  url: new URL("/games/dragon-quest/", siteUrl).href,
 };
 ---
 
 <Layout metaTags={metaTags}>
-  <main class="min-h-screen py-12 px-4" style="touch-action: manipulation;">
+  <div class="min-h-screen py-12 px-4" style="touch-action: manipulation;">
     <div class="max-w-4xl mx-auto">
       <header class="text-center mb-8">
         <h1 class="text-4xl font-bold text-foreground mb-2">Dragon Quest</h1>
@@ -59,5 +60,5 @@ const metaTags = {
         </p>
       </div>
     </div>
-  </main>
+  </div>
 </Layout>

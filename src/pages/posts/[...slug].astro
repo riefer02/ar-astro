@@ -19,11 +19,16 @@ export async function getStaticPaths() {
 
 const { entry, prevPost, nextPost, allPosts } = Astro.props;
 const { Content } = await render(entry);
+
+// The collection type marks `body` optional because a loader can return any
+// file type. Every post here is Markdown with a body, so an empty draft is the
+// only way to reach the fallback, and it degrades to a one-minute read time.
+const body = entry.body ?? "";
 ---
 
 <MarkdownPostLayout
   frontmatter={entry.data}
-  body={entry.body}
+  body={body}
   prevPost={prevPost}
   nextPost={nextPost}
   currentSlug={entry.id}

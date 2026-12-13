@@ -3,7 +3,6 @@ import Layout from "./Layout.astro";
 import { Badge } from "../components/ui/badge";
 import { Button } from "../components/ui/button";
 import { Toaster } from "../components/ui/toaster";
-import { toast } from "../hooks/use-toast";
 import ShareButton from "../components/ShareButton";
 import CopyForAI from "../components/CopyForAI.astro";
 import PostNavigation from "../components/PostNavigation.astro";
@@ -11,7 +10,7 @@ import RelatedPosts from "../components/RelatedPosts.astro";
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { formatDate, getReadingTime } from "../lib/format";
-import { personId } from "../lib/site";
+import { personId, siteUrl } from "../lib/site";
 
 interface Props {
   frontmatter: CollectionEntry<"posts">["data"];
@@ -24,20 +23,20 @@ interface Props {
 
 const { frontmatter, body, prevPost, nextPost, currentSlug, allPosts } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL("https://andrewriefenstahl.com");
+const siteBase = Astro.site ?? new URL(siteUrl);
 const articlePath = `/posts/${currentSlug}/`;
-const fullUrl = new URL(articlePath, siteUrl).toString();
+const fullUrl = new URL(articlePath, siteBase).toString();
 const publishedIso = new Date(frontmatter.pubDate).toISOString();
 
 const metaTags = {
   title: frontmatter.title,
   description: frontmatter.description,
-  image: new URL(frontmatter.image.url.src, siteUrl).href,
+  image: new URL(frontmatter.image.url.src, siteBase).href,
   url: fullUrl,
   type: "article" as const,
   article: {
     publishedTime: publishedIso,
-    author: new URL("/", siteUrl).href,
+    author: new URL("/", siteBase).href,
     tags: frontmatter.tags || [],
   },
 };

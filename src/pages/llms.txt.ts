@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import keyProjects from "../lib/key-projects.json";
-import { absolute, estimateTokens, getAgentPosts, truncate } from "../lib/agent-docs";
+import { getAgentPosts } from "../lib/agent-docs";
+import { absolute, estimateTokens, truncate } from "../lib/agent-text";
 import { description } from "../lib/site";
 import { email } from "../lib/socials";
 import { PROJECT_FLOOR_USD, RATE_FLOOR_USD } from "../lib/hire";

@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
 import { getSortedPosts } from "../../lib/content";
+import { absolute } from "../../lib/agent-text";
 import Layout from "../../layouts/Layout.astro";
 import PostCard from "../../components/PostCard.astro";
 import SearchBar from "../../components/SearchBar.astro";
@@ -12,16 +13,6 @@ export const getStaticPaths = (async ({ paginate }) => {
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
-const allPosts = await getSortedPosts();
-const totalPosts = allPosts.length;
-
-const latestPost = page.data[0];
-const latestDate = latestPost
-  ? new Date(latestPost.data.pubDate).toLocaleDateString("en-US", {
-      month: "long",
-      year: "numeric",
-    })
-  : null;
 
 const metaTags = {
   title:
@@ -30,7 +21,7 @@ const metaTags = {
       : `Writing & Musings - Page ${page.currentPage} - Andrew Riefenstahl`,
   description:
     "Personal reflections on technology, life, music, philosophy, and the human experience. A mix of technical insights, creative pursuits, and honest thoughts on navigating this world.",
-  url: `https://andrewriefenstahl.com/posts/${page.currentPage === 1 ? "" : `${page.currentPage}/`}`,
+  url: absolute(page.currentPage === 1 ? "/posts/" : `/posts/${page.currentPage}/`),
 };
 ---
 

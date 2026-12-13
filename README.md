@@ -11,6 +11,9 @@ pnpm install
 pnpm dev          # Dev server at localhost:4321
 pnpm build        # Production build to ./dist (also builds Pagefind search index)
 pnpm preview      # Preview production build locally
+pnpm test         # Unit tests for the Markdown/date text helpers
+pnpm check        # Typecheck .astro and .ts files
+pnpm verify       # Full gate: tests + typecheck + agent-readiness check (what Netlify runs)
 ```
 
 ## Blog art

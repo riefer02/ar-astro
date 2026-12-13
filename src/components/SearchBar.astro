@@ -48,10 +48,10 @@
       pagefind = await import(/* @vite-ignore */ pagefindPath);
       await pagefind.init();
       return pagefind;
-    } catch (e) {
+    } catch {
       console.log("Pagefind not available (dev mode)");
       return null;
-      }
+    }
   }
 
   function escapeHtml(value: string) {
@@ -129,11 +129,12 @@
         .map((result: any, index: number) => {
           const title = escapeHtml(result.meta?.title || "Untitled");
           const date = escapeHtml(result.meta?.date || "");
+          const href = escapeHtml(result.url);
 
           return `
             <a
               id="${RESULT_ID_PREFIX}-${index}"
-              href="${result.url}"
+              href="${href}"
               role="option"
               aria-selected="false"
               class="block px-3 py-2 transition-colors hover:bg-accent"

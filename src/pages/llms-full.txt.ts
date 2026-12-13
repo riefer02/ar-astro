@@ -1,10 +1,8 @@
 import type { APIRoute } from "astro";
 import { getSortedPosts } from "../lib/content";
-import { absolute, estimateTokens, isoDate } from "../lib/agent-docs";
-import { description, siteUrl } from "../lib/site";
+import { absolute, absolutiseLinks, estimateTokens, isoDate } from "../lib/agent-text";
+import { description } from "../lib/site";
 import { email } from "../lib/socials";
-
-const SITE = siteUrl.replace(/\/$/, "");
 
 export const prerender = true;
 
@@ -35,11 +33,6 @@ export const GET: APIRoute = async () => {
     "",
   ];
 
-  // Same rewrite the single-post twins use: a saved copy of this file has to
-  // work outside the site, so root-relative links become absolute URLs.
-  const absolutise = (markdown: string) =>
-    markdown.replace(/\]\(\//g, `](${SITE}/`);
-
   const documents = posts.map((post) => {
     const url = absolute(`/posts/${post.id}/`);
     return [
@@ -55,7 +48,9 @@ export const GET: APIRoute = async () => {
       "",
       post.data.description,
       "",
-      absolutise((post.body ?? "").trim()),
+      // Same rewrite the single-post twins use: a saved copy of this file has
+      // to work outside the site, so root-relative links become absolute URLs.
+      absolutiseLinks((post.body ?? "").trim()),
       "",
     ].join("\n");
   });

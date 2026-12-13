@@ -52,6 +52,8 @@ const sections = groups.map((group) => ({
   }),
 }));
 
+const writeUpCount = sections.flatMap((s) => s.items).filter((item) => item.internal).length;
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -80,7 +82,7 @@ const structuredData = {
         What I've built
       </h1>
       <p class="text-sm text-muted-foreground">
-        {counter} projects · 2 with full write-ups
+        {counter} projects · {writeUpCount} with full write-ups
       </p>
     </header>
 

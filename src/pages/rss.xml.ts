@@ -1,7 +1,8 @@
 import rss from "@astrojs/rss";
+import type { APIContext } from "astro";
 import { getSortedPosts } from "../lib/content";
 
-export async function GET(context) {
+export async function GET(context: APIContext) {
   const posts = await getSortedPosts();
 
   return rss({

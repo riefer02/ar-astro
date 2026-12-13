@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { getSortedPosts } from "../../lib/content";
-import { absolute, isoDate, markdownDocument } from "../../lib/agent-docs";
+import { absolute, isoDate, markdownDocument, markdownResponse } from "../../lib/agent-text";
 
 export const prerender = true;
 
@@ -20,9 +20,5 @@ export const GET: APIRoute = ({ props }) => {
     body: entry.body ?? "",
   });
 
-  return new Response(body, {
-    headers: {
-      "Content-Type": "text/markdown; charset=utf-8",
-    },
-  });
+  return markdownResponse(body);
 };
