@@ -1,3 +1,4 @@
+import { memo, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import type { Direction } from "@/lib/games/types";
 
 interface TouchControlsProps {
@@ -11,31 +12,45 @@ interface TouchControlsProps {
   onRoar: () => void;
 }
 
+const buttonClass =
+  "touch-none select-none rounded-lg border border-border bg-foreground/80 text-background active:bg-foreground [-webkit-touch-callout:none]";
+
 function DpadButton({
   direction,
   label,
-  className,
+  activePointerRef,
   onDpadStart,
   onDpadEnd,
 }: {
   direction: Direction;
   label: string;
-  className: string;
+  activePointerRef: React.MutableRefObject<number | null>;
   onDpadStart: (dir: Direction) => void;
   onDpadEnd: () => void;
 }) {
+  const handleDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (activePointerRef.current !== null) return;
+    activePointerRef.current = e.pointerId;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    onDpadStart(direction);
+  };
+
+  const handleUp = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    if (activePointerRef.current !== e.pointerId) return;
+    activePointerRef.current = null;
+    onDpadEnd();
+  };
+
   return (
     <button
-      className={`flex h-14 w-14 items-center justify-center rounded-lg border border-border bg-foreground/80 text-xl text-background active:bg-foreground ${className}`}
-      onTouchStart={(e) => {
-        e.preventDefault();
-        onDpadStart(direction);
-      }}
-      onTouchEnd={(e) => {
-        e.preventDefault();
-        onDpadEnd();
-      }}
-      onTouchCancel={onDpadEnd}
+      type="button"
+      className={`${buttonClass} flex h-11 w-11 items-center justify-center text-xl sm:h-14 sm:w-14`}
+      onPointerDown={handleDown}
+      onPointerUp={handleUp}
+      onPointerCancel={handleUp}
+      onLostPointerCapture={handleUp}
+      onContextMenu={(e) => e.preventDefault()}
       aria-label={`Move ${direction}`}
     >
       {label}
@@ -52,13 +67,17 @@ function ActionButton({
   ariaLabel: string;
   onPress: () => void;
 }) {
+  const handleDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    onPress();
+  };
+
   return (
     <button
-      className="flex h-[52px] w-[52px] items-center justify-center rounded-full border border-border bg-foreground/80 text-xl active:bg-foreground"
-      onTouchStart={(e) => {
-        e.preventDefault();
-        onPress();
-      }}
+      type="button"
+      className={`${buttonClass} flex h-11 w-11 items-center justify-center rounded-full text-xl sm:h-[52px] sm:w-[52px]`}
+      onPointerDown={handleDown}
+      onContextMenu={(e) => e.preventDefault()}
       aria-label={ariaLabel}
     >
       {label}
@@ -66,7 +85,7 @@ function ActionButton({
   );
 }
 
-export function TouchControls({
+export const TouchControls = memo(function TouchControls({
   onDpadStart,
   onDpadEnd,
   onAttack,
@@ -76,50 +95,52 @@ export function TouchControls({
   onSpin,
   onRoar,
 }: TouchControlsProps) {
+  const activePointerRef = useRef<number | null>(null);
+
   return (
     <div
-      className="flex w-full items-center justify-between px-4 py-3"
+      className="flex w-full max-w-[420px] touch-none select-none flex-wrap items-center justify-center gap-x-6 gap-y-3 px-2 py-3 sm:px-4"
       style={{ touchAction: "none" }}
     >
       {/* D-pad */}
       <div className="grid grid-cols-3 grid-rows-3 gap-1">
-        <div /> {/* top-left spacer */}
+        <div />
         <DpadButton
           direction="up"
           label="▲"
-          className=""
+          activePointerRef={activePointerRef}
           onDpadStart={onDpadStart}
           onDpadEnd={onDpadEnd}
         />
-        <div /> {/* top-right spacer */}
+        <div />
         <DpadButton
           direction="left"
           label="◀"
-          className=""
+          activePointerRef={activePointerRef}
           onDpadStart={onDpadStart}
           onDpadEnd={onDpadEnd}
         />
-        <div /> {/* center spacer */}
+        <div />
         <DpadButton
           direction="right"
           label="▶"
-          className=""
+          activePointerRef={activePointerRef}
           onDpadStart={onDpadStart}
           onDpadEnd={onDpadEnd}
         />
-        <div /> {/* bottom-left spacer */}
+        <div />
         <DpadButton
           direction="down"
           label="▼"
-          className=""
+          activePointerRef={activePointerRef}
           onDpadStart={onDpadStart}
           onDpadEnd={onDpadEnd}
         />
-        <div /> {/* bottom-right spacer */}
+        <div />
       </div>
 
-      {/* Action buttons — 2×3 grid */}
-      <div className="grid grid-cols-3 gap-2">
+      {/* Action buttons — 3×2 grid */}
+      <div className="grid grid-cols-3 gap-1.5">
         <ActionButton label="💬" ariaLabel="Interact" onPress={onInteract} />
         <ActionButton label="⚔️" ariaLabel="Attack" onPress={onAttack} />
         <ActionButton label="🔥" ariaLabel="Fire Breath" onPress={onFire} />
@@ -129,4 +150,4 @@ export function TouchControls({
       </div>
     </div>
   );
-}
+});

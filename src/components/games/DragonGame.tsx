@@ -200,6 +200,23 @@ function DragonGameInner({ onRestart }: { onRestart: () => void }) {
     [dialogue, snapshot.isDead, dismissControls, victoryOpen],
   );
 
+  const handleTouchFire = useCallback(
+    () => touchPower(actions.fire),
+    [touchPower, actions],
+  );
+  const handleTouchDash = useCallback(
+    () => touchPower(actions.dash),
+    [touchPower, actions],
+  );
+  const handleTouchSpin = useCallback(
+    () => touchPower(actions.spin),
+    [touchPower, actions],
+  );
+  const handleTouchRoar = useCallback(
+    () => touchPower(actions.roar),
+    [touchPower, actions],
+  );
+
   const facingObject: ReactiveObject | null =
     !dialogue && !victoryOpen ? snapshot.facingObject : null;
 
@@ -243,10 +260,10 @@ function DragonGameInner({ onRestart }: { onRestart: () => void }) {
           onDpadEnd={touch.onDpadEnd}
           onAttack={handleTouchAttack}
           onInteract={handleTouchInteract}
-          onFire={() => touchPower(actions.fire)}
-          onDash={() => touchPower(actions.dash)}
-          onSpin={() => touchPower(actions.spin)}
-          onRoar={() => touchPower(actions.roar)}
+          onFire={handleTouchFire}
+          onDash={handleTouchDash}
+          onSpin={handleTouchSpin}
+          onRoar={handleTouchRoar}
         />
       )}
 

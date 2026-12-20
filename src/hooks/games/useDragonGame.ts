@@ -179,16 +179,36 @@ export function useDragonGame({
     return () => observer.disconnect();
   }, []);
 
-  // Touch-primary devices get on-screen controls.
+  // Touch-primary devices get on-screen controls. Fall back to touch points and
+  // flip on as soon as any touch input is seen, since some browsers report
+  // coarse/hover media features inconsistently.
   const [isTouchDevice, setIsTouchDevice] = useState(() => {
     if (typeof window === "undefined") return false;
-    return window.matchMedia("(pointer: coarse)").matches;
+    return (
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(hover: none)").matches ||
+      navigator.maxTouchPoints > 0
+    );
   });
   useEffect(() => {
-    const mql = window.matchMedia("(pointer: coarse)");
-    const handler = (e: MediaQueryListEvent) => setIsTouchDevice(e.matches);
-    mql.addEventListener("change", handler);
-    return () => mql.removeEventListener("change", handler);
+    const queries = [
+      window.matchMedia("(pointer: coarse)"),
+      window.matchMedia("(hover: none)"),
+    ];
+    const handler = () =>
+      setIsTouchDevice(
+        queries.some((q) => q.matches) || navigator.maxTouchPoints > 0,
+      );
+    for (const query of queries) query.addEventListener("change", handler);
+    const enableOnTouch = () => setIsTouchDevice(true);
+    window.addEventListener("touchstart", enableOnTouch, {
+      once: true,
+      passive: true,
+    });
+    return () => {
+      for (const query of queries) query.removeEventListener("change", handler);
+      window.removeEventListener("touchstart", enableOnTouch);
+    };
   }, []);
 
   return {
