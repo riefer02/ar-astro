@@ -84,7 +84,7 @@ export const FIRE_DURATION = 800;
 export const FIRE_COOLDOWN = 800;
 
 // Wing Dash
-export const DASH_DISTANCE = 120;
+const DASH_DISTANCE = 120;
 export const DASH_DURATION = 200;
 export const DASH_COOLDOWN = 1000;
 export const DASH_SPEED = DASH_DISTANCE / (DASH_DURATION / 16); // ~9.6 per tick
@@ -197,13 +197,15 @@ export const REACTIVE_OBJECTS: ReactiveObject[] = [
     y: 20,
     emoji: "\u{1F6AA}",
     name: "Wooden Door",
-    dialogue: "The gate is sealed. Something in this grotto needs to be awakened first.",
+    dialogue:
+      "The gate is sealed. Something in this grotto needs to be awakened first.",
     width: 80,
     height: 60,
     objectState: "default",
     reactsTo: [],
     activatedEmoji: "\uD83C\uDF00",
-    activatedDialogue: "The ancient gate hums to life. Press E to leave the grotto.",
+    activatedDialogue:
+      "The ancient gate hums to life. Press E to leave the grotto.",
     lootCount: 0,
   },
   {
@@ -239,6 +241,3 @@ export const REACTIVE_OBJECTS: ReactiveObject[] = [
     lootCount: 0,
   },
 ];
-
-// Keep backward-compatible alias
-export const INTERACTIVE_OBJECTS = REACTIVE_OBJECTS;

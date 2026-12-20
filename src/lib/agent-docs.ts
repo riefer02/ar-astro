@@ -1,10 +1,7 @@
-import type { CollectionEntry } from "astro:content";
 import { getSortedPosts } from "./content";
 import { absolute, estimateTokens, isoDate } from "./agent-text";
 
 /** Collection access for the agent-readable surface. Text helpers live in `agent-text.ts`. */
-
-export type PostLike = CollectionEntry<"posts">;
 
 export interface AgentPost {
   slug: string;

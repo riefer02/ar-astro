@@ -1,81 +1,57 @@
-import type {
-  AttackEffect,
-  Collectible,
-  DashState,
-  Direction,
-  Enemy,
-  FireProjectile,
-  HitEffect,
-  Position,
-  ReactiveObject,
-  RoarState,
-  SpinState,
-} from "@/lib/games/types";
+import type { Direction } from "@/lib/games/types";
+import type { GameSnapshot } from "@/lib/games/engine";
 import {
+  DIRECTION_EMOJIS,
+  DIRECTION_ROTATIONS,
   ENEMY_DEATH_DURATION,
   GAME_HEIGHT,
   GAME_WIDTH,
   GEM_SIZE,
   HIT_EFFECT_DURATION,
+  MAX_HP,
   PLAYER_SIZE,
   SPIN_RADIUS,
 } from "@/lib/games/constants";
-import {
-  getDragonEmoji,
-  getRotationDegrees,
-  getAttackEffectStyle,
-} from "@/lib/games/direction-utils";
 
 interface GameCanvasProps {
-  playerPosition: Position;
-  playerDirection: Direction;
-  playerIsMoving: boolean;
-  playerIsAttacking: boolean;
-  playerIsInvincible: boolean;
-  objects: ReactiveObject[];
-  attackEffects: AttackEffect[];
-  fireProjectiles: FireProjectile[];
-  dashState: DashState;
-  spinState: SpinState;
-  roarState: RoarState;
-  enemies: Enemy[];
-  gems: Collectible[];
-  hitEffects: HitEffect[];
-  hp: number;
-  maxHp: number;
-  score: number;
-  isDead: boolean;
+  game: GameSnapshot;
   isVictory: boolean;
   onRestart: () => void;
   children?: React.ReactNode;
 }
 
+const rotationFor = (direction: Direction) => DIRECTION_ROTATIONS[direction];
+const emojiFor = (direction: Direction) => DIRECTION_EMOJIS[direction];
+
 export function GameCanvas({
-  playerPosition,
-  playerDirection,
-  playerIsMoving,
-  playerIsAttacking,
-  playerIsInvincible,
-  objects,
-  attackEffects,
-  fireProjectiles,
-  dashState,
-  spinState,
-  roarState,
-  enemies,
-  gems,
-  hitEffects,
-  hp,
-  maxHp,
-  score,
-  isDead,
+  game,
   isVictory,
   onRestart,
   children,
 }: GameCanvasProps) {
+  const {
+    player: playerPosition,
+    direction: playerDirection,
+    isMoving: playerIsMoving,
+    isAttacking: playerIsAttacking,
+    isInvincible: playerIsInvincible,
+    objects,
+    attackEffects,
+    fireProjectiles,
+    dashState,
+    spinState,
+    roarState,
+    enemies,
+    gems,
+    hitEffects,
+    hp,
+    score,
+    isDead,
+  } = game;
+
   const rotation = spinState.active
     ? spinState.rotation
-    : getRotationDegrees(playerDirection);
+    : rotationFor(playerDirection);
   const playerCenterX = playerPosition.x + PLAYER_SIZE / 2;
   const playerCenterY = playerPosition.y + PLAYER_SIZE / 2;
   const now = Date.now();
@@ -110,8 +86,7 @@ export function GameCanvas({
       {/* Collectible Gems */}
       {gems.map((gem) => {
         const age = now - gem.createdAt;
-        const fadeStart = 8000;
-        const opacity = age > fadeStart ? 1 - (age - fadeStart) / 2000 : 1;
+        const opacity = age > 8000 ? 1 - (age - 8000) / 2000 : 1;
         return (
           <div
             key={gem.id}
@@ -189,11 +164,11 @@ export function GameCanvas({
               width: PLAYER_SIZE,
               height: PLAYER_SIZE,
               opacity: 0.3 - i * 0.08,
-              transform: `rotate(${getRotationDegrees(dashState.direction)}deg)`,
+              transform: `rotate(${rotationFor(dashState.direction)}deg)`,
               filter: "blur(1px)",
             }}
           >
-            {getDragonEmoji(dashState.direction)}
+            {emojiFor(dashState.direction)}
           </div>
         ))}
 
@@ -226,7 +201,7 @@ export function GameCanvas({
           } as React.CSSProperties
         }
       >
-        {getDragonEmoji(playerDirection)}
+        {emojiFor(playerDirection)}
       </div>
 
       {/* Attack Effects */}
@@ -235,7 +210,9 @@ export function GameCanvas({
           key={effect.id}
           className="pointer-events-none absolute text-3xl"
           style={{
-            ...getAttackEffectStyle(effect.x, effect.y, effect.direction),
+            left: effect.x,
+            top: effect.y,
+            transform: `rotate(${rotationFor(effect.direction)}deg)`,
             animation: "dragon-swipe 0.3s ease-out forwards",
           }}
         >
@@ -264,15 +241,13 @@ export function GameCanvas({
         [0, 1, 2, 3].map((i) => {
           const angle =
             (spinState.rotation * Math.PI) / 180 + (i * Math.PI) / 2;
-          const orbX = playerCenterX + Math.cos(angle) * SPIN_RADIUS - 10;
-          const orbY = playerCenterY + Math.sin(angle) * SPIN_RADIUS - 10;
           return (
             <div
               key={`orb-${i}`}
               className="pointer-events-none absolute text-xl"
               style={{
-                left: orbX,
-                top: orbY,
+                left: playerCenterX + Math.cos(angle) * SPIN_RADIUS - 10,
+                top: playerCenterY + Math.sin(angle) * SPIN_RADIUS - 10,
                 animation: "spin-flash 0.25s ease-in-out infinite alternate",
               }}
             >
@@ -313,8 +288,10 @@ export function GameCanvas({
 
       {/* Hit Effects */}
       {hitEffects.map((effect) => {
-        const age = now - effect.createdAt;
-        const progress = Math.min(1, age / HIT_EFFECT_DURATION);
+        const progress = Math.min(
+          1,
+          (now - effect.createdAt) / HIT_EFFECT_DURATION,
+        );
         return (
           <div
             key={effect.id}
@@ -333,7 +310,7 @@ export function GameCanvas({
 
       {/* HUD - Hearts */}
       <div className="absolute left-3 top-3 flex gap-1">
-        {Array.from({ length: maxHp }, (_, i) => (
+        {Array.from({ length: MAX_HP }, (_, i) => (
           <span key={i} className="text-lg leading-none">
             {i < hp ? "\u2764\uFE0F" : "\uD83D\uDDA4"}
           </span>

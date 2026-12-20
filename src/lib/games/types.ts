@@ -5,11 +5,6 @@ export interface Position {
   y: number;
 }
 
-export interface Dimensions {
-  width: number;
-  height: number;
-}
-
 export interface Bounds {
   width: number;
   height: number;
@@ -23,10 +18,6 @@ export interface GameObject {
   height: number;
   emoji: string;
   name: string;
-}
-
-export interface InteractiveObject extends GameObject {
-  dialogue: string;
 }
 
 export interface AttackEffect {
@@ -68,10 +59,8 @@ export interface RoarState {
   shakeOffset: Position;
 }
 
-// --- Combat & Enemies ---
-
 export type EnemyType = "slime" | "bat" | "skeleton";
-export type EnemyState = "patrol" | "chase" | "dead";
+type EnemyState = "patrol" | "chase" | "dead";
 
 export interface Enemy {
   id: string;
@@ -92,12 +81,11 @@ export interface Enemy {
   deathStartedAt: number | null;
 }
 
-// --- Reactive Objects ---
-
 export type ObjectState = "default" | "activated" | "consumed";
 export type AttackType = "sword" | "fire" | "dash" | "spin" | "roar";
 
-export interface ReactiveObject extends InteractiveObject {
+export interface ReactiveObject extends GameObject {
+  dialogue: string;
   objectState: ObjectState;
   reactsTo: AttackType[];
   activatedEmoji: string;
@@ -106,16 +94,12 @@ export interface ReactiveObject extends InteractiveObject {
   healAmount?: number;
 }
 
-// --- Collectibles ---
-
 export interface Collectible {
   id: number;
   x: number;
   y: number;
   createdAt: number;
 }
-
-// --- Hit Effects ---
 
 export interface HitEffect {
   id: number;
