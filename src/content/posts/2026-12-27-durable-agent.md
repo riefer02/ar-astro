@@ -1,7 +1,7 @@
 ---
 title: "Durable Agent: A Persistent Assistant for the Whole Organization"
 pubDate: 2026-12-27
-description: "A persistent, tenant-isolated assistant for an entire organization: workflows, memory, approvals, channels, and security."
+description: "A persistent, tenant-isolated assistant for an entire organization: workflows, model routing, memory, approvals, channels, and security."
 author: "Andrew Riefenstahl"
 image:
   url: "@/assets/images/durable-agent-header.jpg"
@@ -19,7 +19,7 @@ tags:
   ]
 ---
 
-I'm building [Durable Agent](https://agent.terlinguacowboy.com/): a persistent assistant for an entire organization. Same category as Microsoft Copilot, Google Gemini Enterprise, Atlassian Rovo, or Glean, built as a focused product I control end to end. Each person gets their own assistant, threads, files, and memory; the org gets shared knowledge, projects, approvals, and workflows with no cross-user leaks.
+I'm building [Durable Agent](https://agent.terlinguacowboy.com/): a production persistent assistant for an entire organization. Same category as Microsoft Copilot, Google Gemini Enterprise, Atlassian Rovo, or Glean — but built end to end as a real product I own and operate, not a wrapper or a demo. Each person gets their own assistant, threads, files, and memory; the org gets shared knowledge, projects, approvals, workflows, and tenant isolation with no cross-user leaks.
 
 It's closed source, invite-only behind Cloudflare Access, and running on Cloudflare Workers, Durable Objects, and Workers AI.
 
@@ -41,6 +41,7 @@ The first real workload is [Casa Patron Alto](https://casapatronalto.com), my pa
 - **Documents and knowledge:** personal and shared libraries, PDF/DOCX extraction, ACL-checked unified search.
 - **Projects and shared work:** membership, instructions, tasks, files, tool permissions, shared-memory collections.
 - **Automation:** schedules, versioned event workflows (email, doc change, overdue task, unanswered run, ad threshold), goals with caps and stop rules, report templates, findings.
+- **Model routing (experimental):** a typed Workers AI router (`@cf/cloudflare/clef-2`) reads only the current prompt and scores a bounded intent, single-task flag, and write probability. Deterministic policy fast-paths safe read-only requests (memory recall, knowledge search, workspace and schedule listings) in ~200 ms, while writes, ambiguity, timeouts, and errors fall back to the durable agent loop. Evaluated at 74/80 (92.5%) intent accuracy with zero unsafe fast paths and about $0.17 per 1,000 routing calls.
 - **Approvals:** durable single-use approvals for external writes; elevated actions browser-only, revalidated on resume, never auto-retried.
 - **Channels:** web chat, Slack DMs and allowlisted mentions, verified two-way email, SMS, live voice, phone hotline.
 - **Tools and artifacts:** Google Ads, Google Drive, MCP servers with per-tool risk classes, approval-gated Browser Run reads, bounded QuickJS sandbox, PDF/XLSX/PPTX/CSV/JSON/chart artifacts.
