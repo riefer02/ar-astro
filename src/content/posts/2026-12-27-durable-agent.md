@@ -19,7 +19,7 @@ tags:
   ]
 ---
 
-I'm building [Durable Agent](https://agent.terlinguacowboy.com/): an SMB- and enterprise-grade persistent assistant for an entire organization. Same category as Microsoft Copilot, Google Gemini Enterprise, Atlassian Rovo, or Glean, built as a focused product I control end to end. Each person gets their own assistant, threads, files, and memory; the org gets shared knowledge, projects, approvals, and workflows with no cross-user leaks.
+I'm building [Durable Agent](https://agent.terlinguacowboy.com/): a persistent assistant for an entire organization. Same category as Microsoft Copilot, Google Gemini Enterprise, Atlassian Rovo, or Glean, built as a focused product I control end to end. Each person gets their own assistant, threads, files, and memory; the org gets shared knowledge, projects, approvals, and workflows with no cross-user leaks.
 
 It's closed source, invite-only behind Cloudflare Access, and running on Cloudflare Workers, Durable Objects, and Workers AI.
 
@@ -65,12 +65,10 @@ The first real workload is [Casa Patron Alto](https://casapatronalto.com), my pa
 
 *Owner-only Admin shows configuration, integration health, and content-free pilot evidence.*
 
-## Design system
-
-The interface uses a small design-system layer inspired by [T3 Code's open-source web UI](https://github.com/pingdotgg/t3code): semantic theme tokens, shared control classes, and dialog/button variants separate from layout. I've been enjoying T3 Code lately, and it shows.
-
 ## Why I'm building it
 
 I wanted a real product proving AI product engineering end to end: tenant isolation, durable state, approvals, channels, deployment, and operations. Durable Agent already does useful work on Google Ads and the rental property, and the architecture is ready for more workflows and orgs.
+
+The interface uses a small design-system layer inspired by [T3 Code's open-source web UI](https://github.com/pingdotgg/t3code) — semantic theme tokens, shared control classes, and dialog/button variants separate from layout. I've been enjoying T3 Code lately, and it shows.
 
 Closed source — see it at [agent.terlinguacowboy.com](https://agent.terlinguacowboy.com/). And yes — Dayzee the Shih Tzu is still my best friend. <3
